@@ -320,6 +320,29 @@ func main() {
 	}
 	go HTTPServer.Serve(lisHTTP)
 
+	if adminAddr := os.Getenv("HTTP_ADMIN_LISTEN_ADDRESS"); adminAddr != "" {
+		host, _, err := net.SplitHostPort(adminAddr)
+		if err != nil {
+			log.Fatalf("Invalid HTTP_ADMIN_LISTEN_ADDRESS: %v", err)
+		}
+		if ip := net.ParseIP(host); ip == nil || !ip.IsLoopback() {
+			log.Fatalf("HTTP_ADMIN_LISTEN_ADDRESS must be a loopback address, got %s", adminAddr)
+		}
+		adminLis, err := net.Listen("tcp", adminAddr)
+		if err != nil {
+			log.Fatalf("Failed to listen on admin address: %v", err)
+		}
+		adminMux := http.NewServeMux()
+		adminMux.HandleFunc("/admin/reload-crl", auth.ReloadCRLHandler)
+		adminServer := &http.Server{
+			Handler:        adminMux,
+			ReadTimeout:    10 * time.Second,
+			WriteTimeout:   10 * time.Second,
+			MaxHeaderBytes: 1 << 20,
+		}
+		go adminServer.Serve(adminLis)
+	}
+
 	// Creds file to connect to LND gRPC
 	cp := x509.NewCertPool()
 	if !cp.AppendCertsFromPEM([]byte(strings.Replace(os.Getenv("LND_CERT"), "\\n", "\n", -1))) {

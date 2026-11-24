@@ -12,6 +12,7 @@ import (
 	"net/url"
 	"os"
 	"strings"
+	"sync"
 	"time"
 
 	"github.com/golang-jwt/jwt/v5"
@@ -32,8 +33,71 @@ const certCtxKey certCtxKeyType = "cert"
 var (
 	breezCACert *x509.Certificate
 	breezCAPool *x509.CertPool
-	breezCRL    map[string]map[string]struct{}
+	crl         crlStore
 )
+
+type crlStore struct {
+	mu  sync.RWMutex
+	raw map[string]string
+	m   map[string]map[string]struct{}
+}
+
+func (s *crlStore) load(raw map[string]string) {
+	m := make(map[string]map[string]struct{}, len(raw))
+	for path, list := range raw {
+		serials := make(map[string]struct{})
+		for c := range strings.SplitSeq(list, ",") {
+			if c != "" {
+				serials[c] = struct{}{}
+			}
+		}
+		m[path] = serials
+	}
+	s.mu.Lock()
+	defer s.mu.Unlock()
+	s.raw = raw
+	s.m = m
+}
+
+func (s *crlStore) loadFromJSONString(data string) error {
+	if data == "" {
+		s.load(nil)
+		return nil
+	}
+	var raw map[string]string
+	if err := json.Unmarshal([]byte(data), &raw); err != nil {
+		return err
+	}
+	s.load(raw)
+	return nil
+}
+
+func (s *crlStore) loadFromFile(path string) error {
+	data, err := os.ReadFile(path)
+	if err != nil {
+		return err
+	}
+	return s.loadFromJSONString(string(data))
+}
+
+func (s *crlStore) isRevoked(serial, path string) bool {
+	s.mu.RLock()
+	defer s.mu.RUnlock()
+	for crlPath, serials := range s.m {
+		if isAncestorPath(crlPath, path) {
+			if _, ok := serials[serial]; ok {
+				return true
+			}
+		}
+	}
+	return false
+}
+
+func (s *crlStore) currentJSON() ([]byte, error) {
+	s.mu.RLock()
+	defer s.mu.RUnlock()
+	return json.Marshal(s.raw)
+}
 
 func init() {
 	CACertBlock, _ := pem.Decode([]byte(os.Getenv("BREEZ_CA_CERT")))
@@ -49,21 +113,9 @@ func init() {
 	breezCAPool = x509.NewCertPool()
 	breezCAPool.AddCert(breezCACert)
 
-	breezCRL = make(map[string]map[string]struct{})
-	crlJSON := os.Getenv("BREEZ_CA_CRL")
-	if crlJSON != "" {
-		var raw map[string]string
-		if err := json.Unmarshal([]byte(crlJSON), &raw); err != nil {
-			log.Fatal("Cannot parse BREEZ_CA_CRL:", err)
-		}
-		for path, list := range raw {
-			serials := make(map[string]struct{})
-			for c := range strings.SplitSeq(list, ",") {
-				if c != "" {
-					serials[c] = struct{}{}
-				}
-			}
-			breezCRL[path] = serials
+	if crlFile := os.Getenv("BREEZ_CA_CRL_FILE"); crlFile != "" {
+		if err := crl.loadFromFile(crlFile); err != nil {
+			log.Fatal("Cannot load BREEZ_CA_CRL_FILE:", err)
 		}
 	}
 }
@@ -81,17 +133,6 @@ func isAncestorPath(ancestor, path string) bool {
 	return path == ancestor || strings.HasPrefix(path, ancestor+"/")
 }
 
-func isRevoked(serial, path string) bool {
-	for crlPath, serials := range breezCRL {
-		if isAncestorPath(crlPath, path) {
-			if _, ok := serials[serial]; ok {
-				return true
-			}
-		}
-	}
-	return false
-}
-
 func verifyClientCert(cert *x509.Certificate, path string) error {
 	chains, err := cert.Verify(x509.VerifyOptions{
 		Roots: breezCAPool,
@@ -102,7 +143,7 @@ func verifyClientCert(cert *x509.Certificate, path string) error {
 	if len(chains) != 1 || len(chains[0]) != 2 || !chains[0][0].Equal(cert) || !chains[0][1].Equal(breezCACert) {
 		return fmt.Errorf("cert verification error")
 	}
-	if isRevoked(cert.SerialNumber.String(), path) {
+	if crl.isRevoked(cert.SerialNumber.String(), path) {
 		return fmt.Errorf("certificate revoked: %s", cert.SerialNumber)
 	}
 	return nil
@@ -214,7 +255,31 @@ func AuthenticatedHandler(prefix string, h http.Handler, u *url.URL) func(http.R
 }
 
 func CRLHandler(w http.ResponseWriter, r *http.Request) {
-	w.Write([]byte(os.Getenv("BREEZ_CA_CRL")))
+	data, err := crl.currentJSON()
+	if err != nil {
+		http.Error(w, err.Error(), http.StatusInternalServerError)
+		return
+	}
+	w.Header().Set("Content-Type", "application/json")
+	w.Write(data)
+}
+
+func ReloadCRLHandler(w http.ResponseWriter, r *http.Request) {
+	if r.Method != http.MethodPost {
+		http.Error(w, "method not allowed", http.StatusMethodNotAllowed)
+		return
+	}
+	path := os.Getenv("BREEZ_CA_CRL_FILE")
+	if path == "" {
+		http.Error(w, "BREEZ_CA_CRL_FILE not set", http.StatusBadRequest)
+		return
+	}
+	if err := crl.loadFromFile(path); err != nil {
+		http.Error(w, err.Error(), http.StatusInternalServerError)
+		return
+	}
+	log.Printf("CRL reloaded from %s", path)
+	w.Write([]byte("CRL reloaded"))
 }
 
 func JWTHandler(w http.ResponseWriter, r *http.Request) {
