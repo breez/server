@@ -75,7 +75,12 @@ func (s *Server) SignUrl(ctx context.Context, in *breez.SignUrlRequest) (*breez.
 	if _, ok := auth.ClientSerial(ctx); !ok {
 		return nil, status.Errorf(codes.PermissionDenied, "client certificate required")
 	}
-	if in.BaseUrl != "https://buy.moonpay.io" {
+	return signURL(ctx, in)
+}
+
+func signURL(ctx context.Context, in *breez.SignUrlRequest) (*breez.SignUrlResponse, error) {
+	// BaseUrl is the widget URL's origin, so it has no trailing slash.
+	if in.BaseUrl != "https://buy.moonpay.io" && in.BaseUrl != "https://sell.moonpay.com" {
 		return nil, fmt.Errorf("invalid URL")
 	}
 	secret := os.Getenv("MOONPAY_SECRET")
