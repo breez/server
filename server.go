@@ -30,6 +30,7 @@ import (
 	"github.com/breez/server/lsp"
 	"github.com/breez/server/ratelimit"
 	"github.com/breez/server/signer"
+	"github.com/breez/server/sparkroster"
 	"github.com/breez/server/support"
 	"github.com/breez/server/swapd"
 	"github.com/breez/server/swapper"
@@ -283,6 +284,7 @@ func main() {
 	})
 
 	mux.HandleFunc("/api/jwt", auth.AuthenticatedHandler("", http.HandlerFunc(auth.JWTHandler), nil))
+	mux.HandleFunc("POST /api/spark-roster-token", sparkroster.TokenHandler("breez.technology", os.Getenv("JWT_PRIVATE_KEY"), os.Getenv("SPARK_ROSTER_TOKEN_SECRET")))
 	mux.HandleFunc("/api/crl", http.HandlerFunc(auth.CRLHandler))
 	var chainApiServers []*breez.ChainApiServersReply_ChainAPIServer
 	json.Unmarshal([]byte(os.Getenv("CHAIN_API_SERVERS")), &chainApiServers)
