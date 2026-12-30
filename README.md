@@ -31,3 +31,13 @@ Then run:
 ```
 ./server
 ```
+
+## Spark roster tokens
+`POST /api/spark-roster-token` gives another Breez service a token for managing Breez's partner roster at Lightspark. It's disabled unless `SPARK_ROSTER_TOKEN_SECRET` is set, and callers send that secret as `Authorization: Bearer <secret>`. The reply is `{"token": "...", "expires_in": 300}`.
+
+The tokens are signed with `JWT_PRIVATE_KEY`, which also signs the partner JWTs the SDK uses. They're minted here so that the other service never needs that key:
+- There is one copy of the key to protect and replace.
+- The service can't choose what a token allows. Its scope, subject and 5 minute lifetime are set here.
+- If the service is compromised, change `SPARK_ROSTER_TOKEN_SECRET` on both sides. Tokens already handed out expire within 5 minutes, and the key doesn't have to be replaced.
+
+A roster token still covers all of Breez's partners, and whoever has the secret can get one until it's changed. Restrict the path to the calling service where the deployment allows it, and only send the secret over TLS or a private network.
