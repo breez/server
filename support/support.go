@@ -2,7 +2,6 @@ package support
 
 import (
 	"context"
-	"errors"
 	"fmt"
 	"log"
 
@@ -15,30 +14,16 @@ import (
 // Server implements support grpc functions
 type Server struct {
 	breezrpc.UnimplementedSupportServer
-	emailNotifier func(in *breezrpc.ReportPaymentFailureRequest, keys []string) error
 	getStatus     func() (string, error)
 	DBLSPFullList func(keys []string) ([]string, []string, error)
 }
 
-func NewServer(emailNotifier func(in *breezrpc.ReportPaymentFailureRequest, keys []string) error,
-	getStatus func() (string, error),
+func NewServer(getStatus func() (string, error),
 	DBLSPFullList func(keys []string) ([]string, []string, error)) *Server {
 	return &Server{
-		emailNotifier: emailNotifier,
 		getStatus:     getStatus,
 		DBLSPFullList: DBLSPFullList,
 	}
-}
-
-func (s *Server) ReportPaymentFailure(ctx context.Context, in *breezrpc.ReportPaymentFailureRequest) (*breezrpc.ReportPaymentFailureReply, error) {
-	keys, err := s.validateRequest(ctx)
-	if err != nil {
-		return nil, err
-	}
-	if err := s.emailNotifier(in, keys); err != nil {
-		return nil, errors.New("failed to report payment failure")
-	}
-	return &breezrpc.ReportPaymentFailureReply{}, nil
 }
 
 func (s *Server) BreezStatus(ctx context.Context, in *breezrpc.BreezStatusRequest) (*breezrpc.BreezStatusReply, error) {

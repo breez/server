@@ -13,7 +13,6 @@ require (
 	cloud.google.com/go/storage v1.56.0
 	firebase.google.com/go v3.13.0+incompatible
 	github.com/VictoriaMetrics/fastcache v1.12.4
-	github.com/aws/aws-sdk-go v1.55.7
 	github.com/breez/boltz v0.0.0-20250411100539-2f9ac32f077f
 	github.com/breez/lspd v0.0.0-20250405100026-20d859125e00
 	github.com/btcsuite/btcd v0.24.3-0.20250318170759-4f4ea81776d6
@@ -124,7 +123,6 @@ require (
 	github.com/jackc/pgx/v4 v4.18.3 // indirect
 	github.com/jackc/puddle/v2 v2.2.2 // indirect
 	github.com/jessevdk/go-flags v1.4.0 // indirect
-	github.com/jmespath/go-jmespath v0.4.0 // indirect
 	github.com/jonboulle/clockwork v0.2.2 // indirect
 	github.com/jrick/logrotate v1.1.2 // indirect
 	github.com/json-iterator/go v1.1.12 // indirect

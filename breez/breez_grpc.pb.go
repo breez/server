@@ -2541,15 +2541,13 @@ var Signer_ServiceDesc = grpc.ServiceDesc{
 }
 
 const (
-	Support_ReportPaymentFailure_FullMethodName = "/breez.Support/ReportPaymentFailure"
-	Support_BreezStatus_FullMethodName          = "/breez.Support/BreezStatus"
+	Support_BreezStatus_FullMethodName = "/breez.Support/BreezStatus"
 )
 
 // SupportClient is the client API for Support service.
 //
 // For semantics around ctx use and closing/ending streaming RPCs, please refer to https://pkg.go.dev/google.golang.org/grpc/?tab=doc#ClientConn.NewStream.
 type SupportClient interface {
-	ReportPaymentFailure(ctx context.Context, in *ReportPaymentFailureRequest, opts ...grpc.CallOption) (*ReportPaymentFailureReply, error)
 	BreezStatus(ctx context.Context, in *BreezStatusRequest, opts ...grpc.CallOption) (*BreezStatusReply, error)
 }
 
@@ -2559,16 +2557,6 @@ type supportClient struct {
 
 func NewSupportClient(cc grpc.ClientConnInterface) SupportClient {
 	return &supportClient{cc}
-}
-
-func (c *supportClient) ReportPaymentFailure(ctx context.Context, in *ReportPaymentFailureRequest, opts ...grpc.CallOption) (*ReportPaymentFailureReply, error) {
-	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
-	out := new(ReportPaymentFailureReply)
-	err := c.cc.Invoke(ctx, Support_ReportPaymentFailure_FullMethodName, in, out, cOpts...)
-	if err != nil {
-		return nil, err
-	}
-	return out, nil
 }
 
 func (c *supportClient) BreezStatus(ctx context.Context, in *BreezStatusRequest, opts ...grpc.CallOption) (*BreezStatusReply, error) {
@@ -2585,7 +2573,6 @@ func (c *supportClient) BreezStatus(ctx context.Context, in *BreezStatusRequest,
 // All implementations must embed UnimplementedSupportServer
 // for forward compatibility.
 type SupportServer interface {
-	ReportPaymentFailure(context.Context, *ReportPaymentFailureRequest) (*ReportPaymentFailureReply, error)
 	BreezStatus(context.Context, *BreezStatusRequest) (*BreezStatusReply, error)
 	mustEmbedUnimplementedSupportServer()
 }
@@ -2597,9 +2584,6 @@ type SupportServer interface {
 // pointer dereference when methods are called.
 type UnimplementedSupportServer struct{}
 
-func (UnimplementedSupportServer) ReportPaymentFailure(context.Context, *ReportPaymentFailureRequest) (*ReportPaymentFailureReply, error) {
-	return nil, status.Error(codes.Unimplemented, "method ReportPaymentFailure not implemented")
-}
 func (UnimplementedSupportServer) BreezStatus(context.Context, *BreezStatusRequest) (*BreezStatusReply, error) {
 	return nil, status.Error(codes.Unimplemented, "method BreezStatus not implemented")
 }
@@ -2622,24 +2606,6 @@ func RegisterSupportServer(s grpc.ServiceRegistrar, srv SupportServer) {
 		t.testEmbeddedByValue()
 	}
 	s.RegisterService(&Support_ServiceDesc, srv)
-}
-
-func _Support_ReportPaymentFailure_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
-	in := new(ReportPaymentFailureRequest)
-	if err := dec(in); err != nil {
-		return nil, err
-	}
-	if interceptor == nil {
-		return srv.(SupportServer).ReportPaymentFailure(ctx, in)
-	}
-	info := &grpc.UnaryServerInfo{
-		Server:     srv,
-		FullMethod: Support_ReportPaymentFailure_FullMethodName,
-	}
-	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
-		return srv.(SupportServer).ReportPaymentFailure(ctx, req.(*ReportPaymentFailureRequest))
-	}
-	return interceptor(ctx, in, info, handler)
 }
 
 func _Support_BreezStatus_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
@@ -2667,10 +2633,6 @@ var Support_ServiceDesc = grpc.ServiceDesc{
 	ServiceName: "breez.Support",
 	HandlerType: (*SupportServer)(nil),
 	Methods: []grpc.MethodDesc{
-		{
-			MethodName: "ReportPaymentFailure",
-			Handler:    _Support_ReportPaymentFailure_Handler,
-		},
 		{
 			MethodName: "BreezStatus",
 			Handler:    _Support_BreezStatus_Handler,

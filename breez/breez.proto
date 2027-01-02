@@ -140,7 +140,6 @@ service Signer {
 }
 
 service Support {
-  rpc ReportPaymentFailure(ReportPaymentFailureRequest) returns (ReportPaymentFailureReply) {}
   rpc BreezStatus(BreezStatusRequest) returns (BreezStatusReply) {}
 }
 
@@ -510,24 +509,6 @@ message GetReverseRoutingNodeRequest {}
 message GetReverseRoutingNodeReply {
   bytes node_id = 1;
 }
-
-message ReportPaymentFailureRequest {
-  // The sdk build version
-  string sdk_version = 1;
-  // The sdk build git hash
-  string sdk_git_hash = 2;
-  // The node pubkey reporting the failure
-  string node_id = 3;
-  // The currently used lsp id
-  string lsp_id = 4;
-  // The ISO 8601 timestamp
-  string timestamp = 5;
-  // The optional comment/error response text
-  string comment = 6;
-  // The JSON encoded report payload
-  string report = 7;
-}
-message ReportPaymentFailureReply {}
 
 message BreezStatusRequest {}
 message BreezStatusReply {
