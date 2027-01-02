@@ -21,61 +21,6 @@ const (
 	_ = protoimpl.EnforceVersion(protoimpl.MaxVersion - 20)
 )
 
-type GetSwapPaymentReply_SwapError int32
-
-const (
-	GetSwapPaymentReply_NO_ERROR                GetSwapPaymentReply_SwapError = 0
-	GetSwapPaymentReply_FUNDS_EXCEED_LIMIT      GetSwapPaymentReply_SwapError = 1
-	GetSwapPaymentReply_TX_TOO_SMALL            GetSwapPaymentReply_SwapError = 2
-	GetSwapPaymentReply_INVOICE_AMOUNT_MISMATCH GetSwapPaymentReply_SwapError = 3
-	GetSwapPaymentReply_SWAP_EXPIRED            GetSwapPaymentReply_SwapError = 4
-)
-
-// Enum value maps for GetSwapPaymentReply_SwapError.
-var (
-	GetSwapPaymentReply_SwapError_name = map[int32]string{
-		0: "NO_ERROR",
-		1: "FUNDS_EXCEED_LIMIT",
-		2: "TX_TOO_SMALL",
-		3: "INVOICE_AMOUNT_MISMATCH",
-		4: "SWAP_EXPIRED",
-	}
-	GetSwapPaymentReply_SwapError_value = map[string]int32{
-		"NO_ERROR":                0,
-		"FUNDS_EXCEED_LIMIT":      1,
-		"TX_TOO_SMALL":            2,
-		"INVOICE_AMOUNT_MISMATCH": 3,
-		"SWAP_EXPIRED":            4,
-	}
-)
-
-func (x GetSwapPaymentReply_SwapError) Enum() *GetSwapPaymentReply_SwapError {
-	p := new(GetSwapPaymentReply_SwapError)
-	*p = x
-	return p
-}
-
-func (x GetSwapPaymentReply_SwapError) String() string {
-	return protoimpl.X.EnumStringOf(x.Descriptor(), protoreflect.EnumNumber(x))
-}
-
-func (GetSwapPaymentReply_SwapError) Descriptor() protoreflect.EnumDescriptor {
-	return file_breez_proto_enumTypes[0].Descriptor()
-}
-
-func (GetSwapPaymentReply_SwapError) Type() protoreflect.EnumType {
-	return &file_breez_proto_enumTypes[0]
-}
-
-func (x GetSwapPaymentReply_SwapError) Number() protoreflect.EnumNumber {
-	return protoreflect.EnumNumber(x)
-}
-
-// Deprecated: Use GetSwapPaymentReply_SwapError.Descriptor instead.
-func (GetSwapPaymentReply_SwapError) EnumDescriptor() ([]byte, []int) {
-	return file_breez_proto_rawDescGZIP(), []int{44, 0}
-}
-
 type JoinCTPSessionRequest_PartyType int32
 
 const (
@@ -106,11 +51,11 @@ func (x JoinCTPSessionRequest_PartyType) String() string {
 }
 
 func (JoinCTPSessionRequest_PartyType) Descriptor() protoreflect.EnumDescriptor {
-	return file_breez_proto_enumTypes[1].Descriptor()
+	return file_breez_proto_enumTypes[0].Descriptor()
 }
 
 func (JoinCTPSessionRequest_PartyType) Type() protoreflect.EnumType {
-	return &file_breez_proto_enumTypes[1]
+	return &file_breez_proto_enumTypes[0]
 }
 
 func (x JoinCTPSessionRequest_PartyType) Number() protoreflect.EnumNumber {
@@ -119,7 +64,7 @@ func (x JoinCTPSessionRequest_PartyType) Number() protoreflect.EnumNumber {
 
 // Deprecated: Use JoinCTPSessionRequest_PartyType.Descriptor instead.
 func (JoinCTPSessionRequest_PartyType) EnumDescriptor() ([]byte, []int) {
-	return file_breez_proto_rawDescGZIP(), []int{61, 0}
+	return file_breez_proto_rawDescGZIP(), []int{53, 0}
 }
 
 type RegisterTransactionConfirmationRequest_NotificationType int32
@@ -152,11 +97,11 @@ func (x RegisterTransactionConfirmationRequest_NotificationType) String() string
 }
 
 func (RegisterTransactionConfirmationRequest_NotificationType) Descriptor() protoreflect.EnumDescriptor {
-	return file_breez_proto_enumTypes[2].Descriptor()
+	return file_breez_proto_enumTypes[1].Descriptor()
 }
 
 func (RegisterTransactionConfirmationRequest_NotificationType) Type() protoreflect.EnumType {
-	return &file_breez_proto_enumTypes[2]
+	return &file_breez_proto_enumTypes[1]
 }
 
 func (x RegisterTransactionConfirmationRequest_NotificationType) Number() protoreflect.EnumNumber {
@@ -165,7 +110,7 @@ func (x RegisterTransactionConfirmationRequest_NotificationType) Number() protor
 
 // Deprecated: Use RegisterTransactionConfirmationRequest_NotificationType.Descriptor instead.
 func (RegisterTransactionConfirmationRequest_NotificationType) EnumDescriptor() ([]byte, []int) {
-	return file_breez_proto_rawDescGZIP(), []int{65, 0}
+	return file_breez_proto_rawDescGZIP(), []int{57, 0}
 }
 
 type BreezStatusReply_BreezStatus int32
@@ -201,11 +146,11 @@ func (x BreezStatusReply_BreezStatus) String() string {
 }
 
 func (BreezStatusReply_BreezStatus) Descriptor() protoreflect.EnumDescriptor {
-	return file_breez_proto_enumTypes[3].Descriptor()
+	return file_breez_proto_enumTypes[2].Descriptor()
 }
 
 func (BreezStatusReply_BreezStatus) Type() protoreflect.EnumType {
-	return &file_breez_proto_enumTypes[3]
+	return &file_breez_proto_enumTypes[2]
 }
 
 func (x BreezStatusReply_BreezStatus) Number() protoreflect.EnumNumber {
@@ -214,7 +159,7 @@ func (x BreezStatusReply_BreezStatus) Number() protoreflect.EnumNumber {
 
 // Deprecated: Use BreezStatusReply_BreezStatus.Descriptor instead.
 func (BreezStatusReply_BreezStatus) EnumDescriptor() ([]byte, []int) {
-	return file_breez_proto_rawDescGZIP(), []int{77, 0}
+	return file_breez_proto_rawDescGZIP(), []int{69, 0}
 }
 
 type CreateSwapRequest struct {
@@ -2037,270 +1982,6 @@ func (*UpdateChannelPolicyReply) Descriptor() ([]byte, []int) {
 	return file_breez_proto_rawDescGZIP(), []int{34}
 }
 
-type AddFundInitRequest struct {
-	state             protoimpl.MessageState `protogen:"open.v1"`
-	NodeID            string                 `protobuf:"bytes,1,opt,name=nodeID,proto3" json:"nodeID,omitempty"`
-	NotificationToken string                 `protobuf:"bytes,2,opt,name=notificationToken,proto3" json:"notificationToken,omitempty"`
-	Pubkey            []byte                 `protobuf:"bytes,3,opt,name=pubkey,proto3" json:"pubkey,omitempty"`
-	Hash              []byte                 `protobuf:"bytes,4,opt,name=hash,proto3" json:"hash,omitempty"`
-	Version           int32                  `protobuf:"varint,5,opt,name=version,proto3" json:"version,omitempty"`
-	unknownFields     protoimpl.UnknownFields
-	sizeCache         protoimpl.SizeCache
-}
-
-func (x *AddFundInitRequest) Reset() {
-	*x = AddFundInitRequest{}
-	mi := &file_breez_proto_msgTypes[35]
-	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
-	ms.StoreMessageInfo(mi)
-}
-
-func (x *AddFundInitRequest) String() string {
-	return protoimpl.X.MessageStringOf(x)
-}
-
-func (*AddFundInitRequest) ProtoMessage() {}
-
-func (x *AddFundInitRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_breez_proto_msgTypes[35]
-	if x != nil {
-		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
-		if ms.LoadMessageInfo() == nil {
-			ms.StoreMessageInfo(mi)
-		}
-		return ms
-	}
-	return mi.MessageOf(x)
-}
-
-// Deprecated: Use AddFundInitRequest.ProtoReflect.Descriptor instead.
-func (*AddFundInitRequest) Descriptor() ([]byte, []int) {
-	return file_breez_proto_rawDescGZIP(), []int{35}
-}
-
-func (x *AddFundInitRequest) GetNodeID() string {
-	if x != nil {
-		return x.NodeID
-	}
-	return ""
-}
-
-func (x *AddFundInitRequest) GetNotificationToken() string {
-	if x != nil {
-		return x.NotificationToken
-	}
-	return ""
-}
-
-func (x *AddFundInitRequest) GetPubkey() []byte {
-	if x != nil {
-		return x.Pubkey
-	}
-	return nil
-}
-
-func (x *AddFundInitRequest) GetHash() []byte {
-	if x != nil {
-		return x.Hash
-	}
-	return nil
-}
-
-func (x *AddFundInitRequest) GetVersion() int32 {
-	if x != nil {
-		return x.Version
-	}
-	return 0
-}
-
-type AddFundInitReply struct {
-	state             protoimpl.MessageState `protogen:"open.v1"`
-	Address           string                 `protobuf:"bytes,1,opt,name=address,proto3" json:"address,omitempty"`
-	Pubkey            []byte                 `protobuf:"bytes,2,opt,name=pubkey,proto3" json:"pubkey,omitempty"`
-	LockHeight        int64                  `protobuf:"varint,3,opt,name=lockHeight,proto3" json:"lockHeight,omitempty"`
-	MaxAllowedDeposit int64                  `protobuf:"varint,4,opt,name=maxAllowedDeposit,proto3" json:"maxAllowedDeposit,omitempty"`
-	ErrorMessage      string                 `protobuf:"bytes,5,opt,name=errorMessage,proto3" json:"errorMessage,omitempty"`
-	RequiredReserve   int64                  `protobuf:"varint,6,opt,name=requiredReserve,proto3" json:"requiredReserve,omitempty"`
-	MinAllowedDeposit int64                  `protobuf:"varint,7,opt,name=minAllowedDeposit,proto3" json:"minAllowedDeposit,omitempty"`
-	unknownFields     protoimpl.UnknownFields
-	sizeCache         protoimpl.SizeCache
-}
-
-func (x *AddFundInitReply) Reset() {
-	*x = AddFundInitReply{}
-	mi := &file_breez_proto_msgTypes[36]
-	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
-	ms.StoreMessageInfo(mi)
-}
-
-func (x *AddFundInitReply) String() string {
-	return protoimpl.X.MessageStringOf(x)
-}
-
-func (*AddFundInitReply) ProtoMessage() {}
-
-func (x *AddFundInitReply) ProtoReflect() protoreflect.Message {
-	mi := &file_breez_proto_msgTypes[36]
-	if x != nil {
-		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
-		if ms.LoadMessageInfo() == nil {
-			ms.StoreMessageInfo(mi)
-		}
-		return ms
-	}
-	return mi.MessageOf(x)
-}
-
-// Deprecated: Use AddFundInitReply.ProtoReflect.Descriptor instead.
-func (*AddFundInitReply) Descriptor() ([]byte, []int) {
-	return file_breez_proto_rawDescGZIP(), []int{36}
-}
-
-func (x *AddFundInitReply) GetAddress() string {
-	if x != nil {
-		return x.Address
-	}
-	return ""
-}
-
-func (x *AddFundInitReply) GetPubkey() []byte {
-	if x != nil {
-		return x.Pubkey
-	}
-	return nil
-}
-
-func (x *AddFundInitReply) GetLockHeight() int64 {
-	if x != nil {
-		return x.LockHeight
-	}
-	return 0
-}
-
-func (x *AddFundInitReply) GetMaxAllowedDeposit() int64 {
-	if x != nil {
-		return x.MaxAllowedDeposit
-	}
-	return 0
-}
-
-func (x *AddFundInitReply) GetErrorMessage() string {
-	if x != nil {
-		return x.ErrorMessage
-	}
-	return ""
-}
-
-func (x *AddFundInitReply) GetRequiredReserve() int64 {
-	if x != nil {
-		return x.RequiredReserve
-	}
-	return 0
-}
-
-func (x *AddFundInitReply) GetMinAllowedDeposit() int64 {
-	if x != nil {
-		return x.MinAllowedDeposit
-	}
-	return 0
-}
-
-type AddFundStatusRequest struct {
-	state             protoimpl.MessageState `protogen:"open.v1"`
-	Addresses         []string               `protobuf:"bytes,1,rep,name=addresses,proto3" json:"addresses,omitempty"`
-	NotificationToken string                 `protobuf:"bytes,2,opt,name=notificationToken,proto3" json:"notificationToken,omitempty"`
-	unknownFields     protoimpl.UnknownFields
-	sizeCache         protoimpl.SizeCache
-}
-
-func (x *AddFundStatusRequest) Reset() {
-	*x = AddFundStatusRequest{}
-	mi := &file_breez_proto_msgTypes[37]
-	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
-	ms.StoreMessageInfo(mi)
-}
-
-func (x *AddFundStatusRequest) String() string {
-	return protoimpl.X.MessageStringOf(x)
-}
-
-func (*AddFundStatusRequest) ProtoMessage() {}
-
-func (x *AddFundStatusRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_breez_proto_msgTypes[37]
-	if x != nil {
-		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
-		if ms.LoadMessageInfo() == nil {
-			ms.StoreMessageInfo(mi)
-		}
-		return ms
-	}
-	return mi.MessageOf(x)
-}
-
-// Deprecated: Use AddFundStatusRequest.ProtoReflect.Descriptor instead.
-func (*AddFundStatusRequest) Descriptor() ([]byte, []int) {
-	return file_breez_proto_rawDescGZIP(), []int{37}
-}
-
-func (x *AddFundStatusRequest) GetAddresses() []string {
-	if x != nil {
-		return x.Addresses
-	}
-	return nil
-}
-
-func (x *AddFundStatusRequest) GetNotificationToken() string {
-	if x != nil {
-		return x.NotificationToken
-	}
-	return ""
-}
-
-type AddFundStatusReply struct {
-	state         protoimpl.MessageState                       `protogen:"open.v1"`
-	Statuses      map[string]*AddFundStatusReply_AddressStatus `protobuf:"bytes,1,rep,name=statuses,proto3" json:"statuses,omitempty" protobuf_key:"bytes,1,opt,name=key" protobuf_val:"bytes,2,opt,name=value"`
-	unknownFields protoimpl.UnknownFields
-	sizeCache     protoimpl.SizeCache
-}
-
-func (x *AddFundStatusReply) Reset() {
-	*x = AddFundStatusReply{}
-	mi := &file_breez_proto_msgTypes[38]
-	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
-	ms.StoreMessageInfo(mi)
-}
-
-func (x *AddFundStatusReply) String() string {
-	return protoimpl.X.MessageStringOf(x)
-}
-
-func (*AddFundStatusReply) ProtoMessage() {}
-
-func (x *AddFundStatusReply) ProtoReflect() protoreflect.Message {
-	mi := &file_breez_proto_msgTypes[38]
-	if x != nil {
-		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
-		if ms.LoadMessageInfo() == nil {
-			ms.StoreMessageInfo(mi)
-		}
-		return ms
-	}
-	return mi.MessageOf(x)
-}
-
-// Deprecated: Use AddFundStatusReply.ProtoReflect.Descriptor instead.
-func (*AddFundStatusReply) Descriptor() ([]byte, []int) {
-	return file_breez_proto_rawDescGZIP(), []int{38}
-}
-
-func (x *AddFundStatusReply) GetStatuses() map[string]*AddFundStatusReply_AddressStatus {
-	if x != nil {
-		return x.Statuses
-	}
-	return nil
-}
-
 type RemoveFundRequest struct {
 	state         protoimpl.MessageState `protogen:"open.v1"`
 	Address       string                 `protobuf:"bytes,1,opt,name=address,proto3" json:"address,omitempty"`
@@ -2311,7 +1992,7 @@ type RemoveFundRequest struct {
 
 func (x *RemoveFundRequest) Reset() {
 	*x = RemoveFundRequest{}
-	mi := &file_breez_proto_msgTypes[39]
+	mi := &file_breez_proto_msgTypes[35]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -2323,7 +2004,7 @@ func (x *RemoveFundRequest) String() string {
 func (*RemoveFundRequest) ProtoMessage() {}
 
 func (x *RemoveFundRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_breez_proto_msgTypes[39]
+	mi := &file_breez_proto_msgTypes[35]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -2336,7 +2017,7 @@ func (x *RemoveFundRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use RemoveFundRequest.ProtoReflect.Descriptor instead.
 func (*RemoveFundRequest) Descriptor() ([]byte, []int) {
-	return file_breez_proto_rawDescGZIP(), []int{39}
+	return file_breez_proto_rawDescGZIP(), []int{35}
 }
 
 func (x *RemoveFundRequest) GetAddress() string {
@@ -2363,7 +2044,7 @@ type RemoveFundReply struct {
 
 func (x *RemoveFundReply) Reset() {
 	*x = RemoveFundReply{}
-	mi := &file_breez_proto_msgTypes[40]
+	mi := &file_breez_proto_msgTypes[36]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -2375,7 +2056,7 @@ func (x *RemoveFundReply) String() string {
 func (*RemoveFundReply) ProtoMessage() {}
 
 func (x *RemoveFundReply) ProtoReflect() protoreflect.Message {
-	mi := &file_breez_proto_msgTypes[40]
+	mi := &file_breez_proto_msgTypes[36]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -2388,7 +2069,7 @@ func (x *RemoveFundReply) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use RemoveFundReply.ProtoReflect.Descriptor instead.
 func (*RemoveFundReply) Descriptor() ([]byte, []int) {
-	return file_breez_proto_rawDescGZIP(), []int{40}
+	return file_breez_proto_rawDescGZIP(), []int{36}
 }
 
 func (x *RemoveFundReply) GetPaymentRequest() string {
@@ -2414,7 +2095,7 @@ type RedeemRemovedFundsRequest struct {
 
 func (x *RedeemRemovedFundsRequest) Reset() {
 	*x = RedeemRemovedFundsRequest{}
-	mi := &file_breez_proto_msgTypes[41]
+	mi := &file_breez_proto_msgTypes[37]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -2426,7 +2107,7 @@ func (x *RedeemRemovedFundsRequest) String() string {
 func (*RedeemRemovedFundsRequest) ProtoMessage() {}
 
 func (x *RedeemRemovedFundsRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_breez_proto_msgTypes[41]
+	mi := &file_breez_proto_msgTypes[37]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -2439,7 +2120,7 @@ func (x *RedeemRemovedFundsRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use RedeemRemovedFundsRequest.ProtoReflect.Descriptor instead.
 func (*RedeemRemovedFundsRequest) Descriptor() ([]byte, []int) {
-	return file_breez_proto_rawDescGZIP(), []int{41}
+	return file_breez_proto_rawDescGZIP(), []int{37}
 }
 
 func (x *RedeemRemovedFundsRequest) GetPaymenthash() string {
@@ -2458,7 +2139,7 @@ type RedeemRemovedFundsReply struct {
 
 func (x *RedeemRemovedFundsReply) Reset() {
 	*x = RedeemRemovedFundsReply{}
-	mi := &file_breez_proto_msgTypes[42]
+	mi := &file_breez_proto_msgTypes[38]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -2470,7 +2151,7 @@ func (x *RedeemRemovedFundsReply) String() string {
 func (*RedeemRemovedFundsReply) ProtoMessage() {}
 
 func (x *RedeemRemovedFundsReply) ProtoReflect() protoreflect.Message {
-	mi := &file_breez_proto_msgTypes[42]
+	mi := &file_breez_proto_msgTypes[38]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -2483,221 +2164,10 @@ func (x *RedeemRemovedFundsReply) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use RedeemRemovedFundsReply.ProtoReflect.Descriptor instead.
 func (*RedeemRemovedFundsReply) Descriptor() ([]byte, []int) {
-	return file_breez_proto_rawDescGZIP(), []int{42}
+	return file_breez_proto_rawDescGZIP(), []int{38}
 }
 
 func (x *RedeemRemovedFundsReply) GetTxid() string {
-	if x != nil {
-		return x.Txid
-	}
-	return ""
-}
-
-type GetSwapPaymentRequest struct {
-	state          protoimpl.MessageState `protogen:"open.v1"`
-	PaymentRequest string                 `protobuf:"bytes,1,opt,name=paymentRequest,proto3" json:"paymentRequest,omitempty"`
-	unknownFields  protoimpl.UnknownFields
-	sizeCache      protoimpl.SizeCache
-}
-
-func (x *GetSwapPaymentRequest) Reset() {
-	*x = GetSwapPaymentRequest{}
-	mi := &file_breez_proto_msgTypes[43]
-	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
-	ms.StoreMessageInfo(mi)
-}
-
-func (x *GetSwapPaymentRequest) String() string {
-	return protoimpl.X.MessageStringOf(x)
-}
-
-func (*GetSwapPaymentRequest) ProtoMessage() {}
-
-func (x *GetSwapPaymentRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_breez_proto_msgTypes[43]
-	if x != nil {
-		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
-		if ms.LoadMessageInfo() == nil {
-			ms.StoreMessageInfo(mi)
-		}
-		return ms
-	}
-	return mi.MessageOf(x)
-}
-
-// Deprecated: Use GetSwapPaymentRequest.ProtoReflect.Descriptor instead.
-func (*GetSwapPaymentRequest) Descriptor() ([]byte, []int) {
-	return file_breez_proto_rawDescGZIP(), []int{43}
-}
-
-func (x *GetSwapPaymentRequest) GetPaymentRequest() string {
-	if x != nil {
-		return x.PaymentRequest
-	}
-	return ""
-}
-
-type GetSwapPaymentReply struct {
-	state        protoimpl.MessageState `protogen:"open.v1"`
-	PaymentError string                 `protobuf:"bytes,1,opt,name=paymentError,proto3" json:"paymentError,omitempty"`
-	// deprecated
-	FundsExceededLimit bool                          `protobuf:"varint,2,opt,name=funds_exceeded_limit,json=fundsExceededLimit,proto3" json:"funds_exceeded_limit,omitempty"`
-	SwapError          GetSwapPaymentReply_SwapError `protobuf:"varint,3,opt,name=swap_error,json=swapError,proto3,enum=breez.GetSwapPaymentReply_SwapError" json:"swap_error,omitempty"`
-	unknownFields      protoimpl.UnknownFields
-	sizeCache          protoimpl.SizeCache
-}
-
-func (x *GetSwapPaymentReply) Reset() {
-	*x = GetSwapPaymentReply{}
-	mi := &file_breez_proto_msgTypes[44]
-	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
-	ms.StoreMessageInfo(mi)
-}
-
-func (x *GetSwapPaymentReply) String() string {
-	return protoimpl.X.MessageStringOf(x)
-}
-
-func (*GetSwapPaymentReply) ProtoMessage() {}
-
-func (x *GetSwapPaymentReply) ProtoReflect() protoreflect.Message {
-	mi := &file_breez_proto_msgTypes[44]
-	if x != nil {
-		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
-		if ms.LoadMessageInfo() == nil {
-			ms.StoreMessageInfo(mi)
-		}
-		return ms
-	}
-	return mi.MessageOf(x)
-}
-
-// Deprecated: Use GetSwapPaymentReply.ProtoReflect.Descriptor instead.
-func (*GetSwapPaymentReply) Descriptor() ([]byte, []int) {
-	return file_breez_proto_rawDescGZIP(), []int{44}
-}
-
-func (x *GetSwapPaymentReply) GetPaymentError() string {
-	if x != nil {
-		return x.PaymentError
-	}
-	return ""
-}
-
-func (x *GetSwapPaymentReply) GetFundsExceededLimit() bool {
-	if x != nil {
-		return x.FundsExceededLimit
-	}
-	return false
-}
-
-func (x *GetSwapPaymentReply) GetSwapError() GetSwapPaymentReply_SwapError {
-	if x != nil {
-		return x.SwapError
-	}
-	return GetSwapPaymentReply_NO_ERROR
-}
-
-type RedeemSwapPaymentRequest struct {
-	state    protoimpl.MessageState `protogen:"open.v1"`
-	Preimage []byte                 `protobuf:"bytes,1,opt,name=preimage,proto3" json:"preimage,omitempty"`
-	// / The target number of blocks that the funding transaction should be confirmed by.
-	TargetConf int32 `protobuf:"varint,2,opt,name=target_conf,json=targetConf,proto3" json:"target_conf,omitempty"`
-	// / A manual fee rate set in sat/byte that should be used when crafting the funding transaction.
-	SatPerByte    int64 `protobuf:"varint,3,opt,name=sat_per_byte,json=satPerByte,proto3" json:"sat_per_byte,omitempty"`
-	unknownFields protoimpl.UnknownFields
-	sizeCache     protoimpl.SizeCache
-}
-
-func (x *RedeemSwapPaymentRequest) Reset() {
-	*x = RedeemSwapPaymentRequest{}
-	mi := &file_breez_proto_msgTypes[45]
-	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
-	ms.StoreMessageInfo(mi)
-}
-
-func (x *RedeemSwapPaymentRequest) String() string {
-	return protoimpl.X.MessageStringOf(x)
-}
-
-func (*RedeemSwapPaymentRequest) ProtoMessage() {}
-
-func (x *RedeemSwapPaymentRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_breez_proto_msgTypes[45]
-	if x != nil {
-		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
-		if ms.LoadMessageInfo() == nil {
-			ms.StoreMessageInfo(mi)
-		}
-		return ms
-	}
-	return mi.MessageOf(x)
-}
-
-// Deprecated: Use RedeemSwapPaymentRequest.ProtoReflect.Descriptor instead.
-func (*RedeemSwapPaymentRequest) Descriptor() ([]byte, []int) {
-	return file_breez_proto_rawDescGZIP(), []int{45}
-}
-
-func (x *RedeemSwapPaymentRequest) GetPreimage() []byte {
-	if x != nil {
-		return x.Preimage
-	}
-	return nil
-}
-
-func (x *RedeemSwapPaymentRequest) GetTargetConf() int32 {
-	if x != nil {
-		return x.TargetConf
-	}
-	return 0
-}
-
-func (x *RedeemSwapPaymentRequest) GetSatPerByte() int64 {
-	if x != nil {
-		return x.SatPerByte
-	}
-	return 0
-}
-
-type RedeemSwapPaymentReply struct {
-	state         protoimpl.MessageState `protogen:"open.v1"`
-	Txid          string                 `protobuf:"bytes,1,opt,name=txid,proto3" json:"txid,omitempty"`
-	unknownFields protoimpl.UnknownFields
-	sizeCache     protoimpl.SizeCache
-}
-
-func (x *RedeemSwapPaymentReply) Reset() {
-	*x = RedeemSwapPaymentReply{}
-	mi := &file_breez_proto_msgTypes[46]
-	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
-	ms.StoreMessageInfo(mi)
-}
-
-func (x *RedeemSwapPaymentReply) String() string {
-	return protoimpl.X.MessageStringOf(x)
-}
-
-func (*RedeemSwapPaymentReply) ProtoMessage() {}
-
-func (x *RedeemSwapPaymentReply) ProtoReflect() protoreflect.Message {
-	mi := &file_breez_proto_msgTypes[46]
-	if x != nil {
-		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
-		if ms.LoadMessageInfo() == nil {
-			ms.StoreMessageInfo(mi)
-		}
-		return ms
-	}
-	return mi.MessageOf(x)
-}
-
-// Deprecated: Use RedeemSwapPaymentReply.ProtoReflect.Descriptor instead.
-func (*RedeemSwapPaymentReply) Descriptor() ([]byte, []int) {
-	return file_breez_proto_rawDescGZIP(), []int{46}
-}
-
-func (x *RedeemSwapPaymentReply) GetTxid() string {
 	if x != nil {
 		return x.Txid
 	}
@@ -2715,7 +2185,7 @@ type RegisterRequest struct {
 
 func (x *RegisterRequest) Reset() {
 	*x = RegisterRequest{}
-	mi := &file_breez_proto_msgTypes[47]
+	mi := &file_breez_proto_msgTypes[39]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -2727,7 +2197,7 @@ func (x *RegisterRequest) String() string {
 func (*RegisterRequest) ProtoMessage() {}
 
 func (x *RegisterRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_breez_proto_msgTypes[47]
+	mi := &file_breez_proto_msgTypes[39]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -2740,7 +2210,7 @@ func (x *RegisterRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use RegisterRequest.ProtoReflect.Descriptor instead.
 func (*RegisterRequest) Descriptor() ([]byte, []int) {
-	return file_breez_proto_rawDescGZIP(), []int{47}
+	return file_breez_proto_rawDescGZIP(), []int{39}
 }
 
 func (x *RegisterRequest) GetDeviceID() string {
@@ -2767,7 +2237,7 @@ type RegisterReply struct {
 
 func (x *RegisterReply) Reset() {
 	*x = RegisterReply{}
-	mi := &file_breez_proto_msgTypes[48]
+	mi := &file_breez_proto_msgTypes[40]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -2779,7 +2249,7 @@ func (x *RegisterReply) String() string {
 func (*RegisterReply) ProtoMessage() {}
 
 func (x *RegisterReply) ProtoReflect() protoreflect.Message {
-	mi := &file_breez_proto_msgTypes[48]
+	mi := &file_breez_proto_msgTypes[40]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -2792,7 +2262,7 @@ func (x *RegisterReply) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use RegisterReply.ProtoReflect.Descriptor instead.
 func (*RegisterReply) Descriptor() ([]byte, []int) {
-	return file_breez_proto_rawDescGZIP(), []int{48}
+	return file_breez_proto_rawDescGZIP(), []int{40}
 }
 
 func (x *RegisterReply) GetBreezID() string {
@@ -2814,7 +2284,7 @@ type PaymentRequest struct {
 
 func (x *PaymentRequest) Reset() {
 	*x = PaymentRequest{}
-	mi := &file_breez_proto_msgTypes[49]
+	mi := &file_breez_proto_msgTypes[41]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -2826,7 +2296,7 @@ func (x *PaymentRequest) String() string {
 func (*PaymentRequest) ProtoMessage() {}
 
 func (x *PaymentRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_breez_proto_msgTypes[49]
+	mi := &file_breez_proto_msgTypes[41]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -2839,7 +2309,7 @@ func (x *PaymentRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use PaymentRequest.ProtoReflect.Descriptor instead.
 func (*PaymentRequest) Descriptor() ([]byte, []int) {
-	return file_breez_proto_rawDescGZIP(), []int{49}
+	return file_breez_proto_rawDescGZIP(), []int{41}
 }
 
 func (x *PaymentRequest) GetBreezID() string {
@@ -2879,7 +2349,7 @@ type InvoiceReply struct {
 
 func (x *InvoiceReply) Reset() {
 	*x = InvoiceReply{}
-	mi := &file_breez_proto_msgTypes[50]
+	mi := &file_breez_proto_msgTypes[42]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -2891,7 +2361,7 @@ func (x *InvoiceReply) String() string {
 func (*InvoiceReply) ProtoMessage() {}
 
 func (x *InvoiceReply) ProtoReflect() protoreflect.Message {
-	mi := &file_breez_proto_msgTypes[50]
+	mi := &file_breez_proto_msgTypes[42]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -2904,7 +2374,7 @@ func (x *InvoiceReply) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use InvoiceReply.ProtoReflect.Descriptor instead.
 func (*InvoiceReply) Descriptor() ([]byte, []int) {
-	return file_breez_proto_rawDescGZIP(), []int{50}
+	return file_breez_proto_rawDescGZIP(), []int{42}
 }
 
 func (x *InvoiceReply) GetError() string {
@@ -2923,7 +2393,7 @@ type UploadFileRequest struct {
 
 func (x *UploadFileRequest) Reset() {
 	*x = UploadFileRequest{}
-	mi := &file_breez_proto_msgTypes[51]
+	mi := &file_breez_proto_msgTypes[43]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -2935,7 +2405,7 @@ func (x *UploadFileRequest) String() string {
 func (*UploadFileRequest) ProtoMessage() {}
 
 func (x *UploadFileRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_breez_proto_msgTypes[51]
+	mi := &file_breez_proto_msgTypes[43]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -2948,7 +2418,7 @@ func (x *UploadFileRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use UploadFileRequest.ProtoReflect.Descriptor instead.
 func (*UploadFileRequest) Descriptor() ([]byte, []int) {
-	return file_breez_proto_rawDescGZIP(), []int{51}
+	return file_breez_proto_rawDescGZIP(), []int{43}
 }
 
 func (x *UploadFileRequest) GetContent() []byte {
@@ -2967,7 +2437,7 @@ type UploadFileReply struct {
 
 func (x *UploadFileReply) Reset() {
 	*x = UploadFileReply{}
-	mi := &file_breez_proto_msgTypes[52]
+	mi := &file_breez_proto_msgTypes[44]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -2979,7 +2449,7 @@ func (x *UploadFileReply) String() string {
 func (*UploadFileReply) ProtoMessage() {}
 
 func (x *UploadFileReply) ProtoReflect() protoreflect.Message {
-	mi := &file_breez_proto_msgTypes[52]
+	mi := &file_breez_proto_msgTypes[44]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -2992,7 +2462,7 @@ func (x *UploadFileReply) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use UploadFileReply.ProtoReflect.Descriptor instead.
 func (*UploadFileReply) Descriptor() ([]byte, []int) {
-	return file_breez_proto_rawDescGZIP(), []int{52}
+	return file_breez_proto_rawDescGZIP(), []int{44}
 }
 
 func (x *UploadFileReply) GetUrl() string {
@@ -3010,7 +2480,7 @@ type PingRequest struct {
 
 func (x *PingRequest) Reset() {
 	*x = PingRequest{}
-	mi := &file_breez_proto_msgTypes[53]
+	mi := &file_breez_proto_msgTypes[45]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -3022,7 +2492,7 @@ func (x *PingRequest) String() string {
 func (*PingRequest) ProtoMessage() {}
 
 func (x *PingRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_breez_proto_msgTypes[53]
+	mi := &file_breez_proto_msgTypes[45]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -3035,7 +2505,7 @@ func (x *PingRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use PingRequest.ProtoReflect.Descriptor instead.
 func (*PingRequest) Descriptor() ([]byte, []int) {
-	return file_breez_proto_rawDescGZIP(), []int{53}
+	return file_breez_proto_rawDescGZIP(), []int{45}
 }
 
 type PingReply struct {
@@ -3047,7 +2517,7 @@ type PingReply struct {
 
 func (x *PingReply) Reset() {
 	*x = PingReply{}
-	mi := &file_breez_proto_msgTypes[54]
+	mi := &file_breez_proto_msgTypes[46]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -3059,7 +2529,7 @@ func (x *PingReply) String() string {
 func (*PingReply) ProtoMessage() {}
 
 func (x *PingReply) ProtoReflect() protoreflect.Message {
-	mi := &file_breez_proto_msgTypes[54]
+	mi := &file_breez_proto_msgTypes[46]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -3072,7 +2542,7 @@ func (x *PingReply) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use PingReply.ProtoReflect.Descriptor instead.
 func (*PingReply) Descriptor() ([]byte, []int) {
-	return file_breez_proto_rawDescGZIP(), []int{54}
+	return file_breez_proto_rawDescGZIP(), []int{46}
 }
 
 func (x *PingReply) GetVersion() string {
@@ -3097,7 +2567,7 @@ type OrderRequest struct {
 
 func (x *OrderRequest) Reset() {
 	*x = OrderRequest{}
-	mi := &file_breez_proto_msgTypes[55]
+	mi := &file_breez_proto_msgTypes[47]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -3109,7 +2579,7 @@ func (x *OrderRequest) String() string {
 func (*OrderRequest) ProtoMessage() {}
 
 func (x *OrderRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_breez_proto_msgTypes[55]
+	mi := &file_breez_proto_msgTypes[47]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -3122,7 +2592,7 @@ func (x *OrderRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use OrderRequest.ProtoReflect.Descriptor instead.
 func (*OrderRequest) Descriptor() ([]byte, []int) {
-	return file_breez_proto_rawDescGZIP(), []int{55}
+	return file_breez_proto_rawDescGZIP(), []int{47}
 }
 
 func (x *OrderRequest) GetFullName() string {
@@ -3182,7 +2652,7 @@ type OrderReply struct {
 
 func (x *OrderReply) Reset() {
 	*x = OrderReply{}
-	mi := &file_breez_proto_msgTypes[56]
+	mi := &file_breez_proto_msgTypes[48]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -3194,7 +2664,7 @@ func (x *OrderReply) String() string {
 func (*OrderReply) ProtoMessage() {}
 
 func (x *OrderReply) ProtoReflect() protoreflect.Message {
-	mi := &file_breez_proto_msgTypes[56]
+	mi := &file_breez_proto_msgTypes[48]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -3207,7 +2677,7 @@ func (x *OrderReply) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use OrderReply.ProtoReflect.Descriptor instead.
 func (*OrderReply) Descriptor() ([]byte, []int) {
-	return file_breez_proto_rawDescGZIP(), []int{56}
+	return file_breez_proto_rawDescGZIP(), []int{48}
 }
 
 type SetNodeInfoRequest struct {
@@ -3223,7 +2693,7 @@ type SetNodeInfoRequest struct {
 
 func (x *SetNodeInfoRequest) Reset() {
 	*x = SetNodeInfoRequest{}
-	mi := &file_breez_proto_msgTypes[57]
+	mi := &file_breez_proto_msgTypes[49]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -3235,7 +2705,7 @@ func (x *SetNodeInfoRequest) String() string {
 func (*SetNodeInfoRequest) ProtoMessage() {}
 
 func (x *SetNodeInfoRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_breez_proto_msgTypes[57]
+	mi := &file_breez_proto_msgTypes[49]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -3248,7 +2718,7 @@ func (x *SetNodeInfoRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use SetNodeInfoRequest.ProtoReflect.Descriptor instead.
 func (*SetNodeInfoRequest) Descriptor() ([]byte, []int) {
-	return file_breez_proto_rawDescGZIP(), []int{57}
+	return file_breez_proto_rawDescGZIP(), []int{49}
 }
 
 func (x *SetNodeInfoRequest) GetPubkey() []byte {
@@ -3294,7 +2764,7 @@ type SetNodeInfoResponse struct {
 
 func (x *SetNodeInfoResponse) Reset() {
 	*x = SetNodeInfoResponse{}
-	mi := &file_breez_proto_msgTypes[58]
+	mi := &file_breez_proto_msgTypes[50]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -3306,7 +2776,7 @@ func (x *SetNodeInfoResponse) String() string {
 func (*SetNodeInfoResponse) ProtoMessage() {}
 
 func (x *SetNodeInfoResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_breez_proto_msgTypes[58]
+	mi := &file_breez_proto_msgTypes[50]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -3319,7 +2789,7 @@ func (x *SetNodeInfoResponse) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use SetNodeInfoResponse.ProtoReflect.Descriptor instead.
 func (*SetNodeInfoResponse) Descriptor() ([]byte, []int) {
-	return file_breez_proto_rawDescGZIP(), []int{58}
+	return file_breez_proto_rawDescGZIP(), []int{50}
 }
 
 type GetNodeInfoRequest struct {
@@ -3332,7 +2802,7 @@ type GetNodeInfoRequest struct {
 
 func (x *GetNodeInfoRequest) Reset() {
 	*x = GetNodeInfoRequest{}
-	mi := &file_breez_proto_msgTypes[59]
+	mi := &file_breez_proto_msgTypes[51]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -3344,7 +2814,7 @@ func (x *GetNodeInfoRequest) String() string {
 func (*GetNodeInfoRequest) ProtoMessage() {}
 
 func (x *GetNodeInfoRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_breez_proto_msgTypes[59]
+	mi := &file_breez_proto_msgTypes[51]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -3357,7 +2827,7 @@ func (x *GetNodeInfoRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use GetNodeInfoRequest.ProtoReflect.Descriptor instead.
 func (*GetNodeInfoRequest) Descriptor() ([]byte, []int) {
-	return file_breez_proto_rawDescGZIP(), []int{59}
+	return file_breez_proto_rawDescGZIP(), []int{51}
 }
 
 func (x *GetNodeInfoRequest) GetPubkey() []byte {
@@ -3385,7 +2855,7 @@ type GetNodeInfoResponse struct {
 
 func (x *GetNodeInfoResponse) Reset() {
 	*x = GetNodeInfoResponse{}
-	mi := &file_breez_proto_msgTypes[60]
+	mi := &file_breez_proto_msgTypes[52]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -3397,7 +2867,7 @@ func (x *GetNodeInfoResponse) String() string {
 func (*GetNodeInfoResponse) ProtoMessage() {}
 
 func (x *GetNodeInfoResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_breez_proto_msgTypes[60]
+	mi := &file_breez_proto_msgTypes[52]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -3410,7 +2880,7 @@ func (x *GetNodeInfoResponse) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use GetNodeInfoResponse.ProtoReflect.Descriptor instead.
 func (*GetNodeInfoResponse) Descriptor() ([]byte, []int) {
-	return file_breez_proto_rawDescGZIP(), []int{60}
+	return file_breez_proto_rawDescGZIP(), []int{52}
 }
 
 func (x *GetNodeInfoResponse) GetValue() []byte {
@@ -3446,7 +2916,7 @@ type JoinCTPSessionRequest struct {
 
 func (x *JoinCTPSessionRequest) Reset() {
 	*x = JoinCTPSessionRequest{}
-	mi := &file_breez_proto_msgTypes[61]
+	mi := &file_breez_proto_msgTypes[53]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -3458,7 +2928,7 @@ func (x *JoinCTPSessionRequest) String() string {
 func (*JoinCTPSessionRequest) ProtoMessage() {}
 
 func (x *JoinCTPSessionRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_breez_proto_msgTypes[61]
+	mi := &file_breez_proto_msgTypes[53]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -3471,7 +2941,7 @@ func (x *JoinCTPSessionRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use JoinCTPSessionRequest.ProtoReflect.Descriptor instead.
 func (*JoinCTPSessionRequest) Descriptor() ([]byte, []int) {
-	return file_breez_proto_rawDescGZIP(), []int{61}
+	return file_breez_proto_rawDescGZIP(), []int{53}
 }
 
 func (x *JoinCTPSessionRequest) GetPartyType() JoinCTPSessionRequest_PartyType {
@@ -3512,7 +2982,7 @@ type JoinCTPSessionResponse struct {
 
 func (x *JoinCTPSessionResponse) Reset() {
 	*x = JoinCTPSessionResponse{}
-	mi := &file_breez_proto_msgTypes[62]
+	mi := &file_breez_proto_msgTypes[54]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -3524,7 +2994,7 @@ func (x *JoinCTPSessionResponse) String() string {
 func (*JoinCTPSessionResponse) ProtoMessage() {}
 
 func (x *JoinCTPSessionResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_breez_proto_msgTypes[62]
+	mi := &file_breez_proto_msgTypes[54]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -3537,7 +3007,7 @@ func (x *JoinCTPSessionResponse) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use JoinCTPSessionResponse.ProtoReflect.Descriptor instead.
 func (*JoinCTPSessionResponse) Descriptor() ([]byte, []int) {
-	return file_breez_proto_rawDescGZIP(), []int{62}
+	return file_breez_proto_rawDescGZIP(), []int{54}
 }
 
 func (x *JoinCTPSessionResponse) GetSessionID() string {
@@ -3563,7 +3033,7 @@ type TerminateCTPSessionRequest struct {
 
 func (x *TerminateCTPSessionRequest) Reset() {
 	*x = TerminateCTPSessionRequest{}
-	mi := &file_breez_proto_msgTypes[63]
+	mi := &file_breez_proto_msgTypes[55]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -3575,7 +3045,7 @@ func (x *TerminateCTPSessionRequest) String() string {
 func (*TerminateCTPSessionRequest) ProtoMessage() {}
 
 func (x *TerminateCTPSessionRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_breez_proto_msgTypes[63]
+	mi := &file_breez_proto_msgTypes[55]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -3588,7 +3058,7 @@ func (x *TerminateCTPSessionRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use TerminateCTPSessionRequest.ProtoReflect.Descriptor instead.
 func (*TerminateCTPSessionRequest) Descriptor() ([]byte, []int) {
-	return file_breez_proto_rawDescGZIP(), []int{63}
+	return file_breez_proto_rawDescGZIP(), []int{55}
 }
 
 func (x *TerminateCTPSessionRequest) GetSessionID() string {
@@ -3606,7 +3076,7 @@ type TerminateCTPSessionResponse struct {
 
 func (x *TerminateCTPSessionResponse) Reset() {
 	*x = TerminateCTPSessionResponse{}
-	mi := &file_breez_proto_msgTypes[64]
+	mi := &file_breez_proto_msgTypes[56]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -3618,7 +3088,7 @@ func (x *TerminateCTPSessionResponse) String() string {
 func (*TerminateCTPSessionResponse) ProtoMessage() {}
 
 func (x *TerminateCTPSessionResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_breez_proto_msgTypes[64]
+	mi := &file_breez_proto_msgTypes[56]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -3631,7 +3101,7 @@ func (x *TerminateCTPSessionResponse) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use TerminateCTPSessionResponse.ProtoReflect.Descriptor instead.
 func (*TerminateCTPSessionResponse) Descriptor() ([]byte, []int) {
-	return file_breez_proto_rawDescGZIP(), []int{64}
+	return file_breez_proto_rawDescGZIP(), []int{56}
 }
 
 type RegisterTransactionConfirmationRequest struct {
@@ -3645,7 +3115,7 @@ type RegisterTransactionConfirmationRequest struct {
 
 func (x *RegisterTransactionConfirmationRequest) Reset() {
 	*x = RegisterTransactionConfirmationRequest{}
-	mi := &file_breez_proto_msgTypes[65]
+	mi := &file_breez_proto_msgTypes[57]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -3657,7 +3127,7 @@ func (x *RegisterTransactionConfirmationRequest) String() string {
 func (*RegisterTransactionConfirmationRequest) ProtoMessage() {}
 
 func (x *RegisterTransactionConfirmationRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_breez_proto_msgTypes[65]
+	mi := &file_breez_proto_msgTypes[57]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -3670,7 +3140,7 @@ func (x *RegisterTransactionConfirmationRequest) ProtoReflect() protoreflect.Mes
 
 // Deprecated: Use RegisterTransactionConfirmationRequest.ProtoReflect.Descriptor instead.
 func (*RegisterTransactionConfirmationRequest) Descriptor() ([]byte, []int) {
-	return file_breez_proto_rawDescGZIP(), []int{65}
+	return file_breez_proto_rawDescGZIP(), []int{57}
 }
 
 func (x *RegisterTransactionConfirmationRequest) GetTxID() string {
@@ -3702,7 +3172,7 @@ type RegisterTransactionConfirmationResponse struct {
 
 func (x *RegisterTransactionConfirmationResponse) Reset() {
 	*x = RegisterTransactionConfirmationResponse{}
-	mi := &file_breez_proto_msgTypes[66]
+	mi := &file_breez_proto_msgTypes[58]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -3714,7 +3184,7 @@ func (x *RegisterTransactionConfirmationResponse) String() string {
 func (*RegisterTransactionConfirmationResponse) ProtoMessage() {}
 
 func (x *RegisterTransactionConfirmationResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_breez_proto_msgTypes[66]
+	mi := &file_breez_proto_msgTypes[58]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -3727,7 +3197,7 @@ func (x *RegisterTransactionConfirmationResponse) ProtoReflect() protoreflect.Me
 
 // Deprecated: Use RegisterTransactionConfirmationResponse.ProtoReflect.Descriptor instead.
 func (*RegisterTransactionConfirmationResponse) Descriptor() ([]byte, []int) {
-	return file_breez_proto_rawDescGZIP(), []int{66}
+	return file_breez_proto_rawDescGZIP(), []int{58}
 }
 
 type RegisterPeriodicSyncRequest struct {
@@ -3739,7 +3209,7 @@ type RegisterPeriodicSyncRequest struct {
 
 func (x *RegisterPeriodicSyncRequest) Reset() {
 	*x = RegisterPeriodicSyncRequest{}
-	mi := &file_breez_proto_msgTypes[67]
+	mi := &file_breez_proto_msgTypes[59]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -3751,7 +3221,7 @@ func (x *RegisterPeriodicSyncRequest) String() string {
 func (*RegisterPeriodicSyncRequest) ProtoMessage() {}
 
 func (x *RegisterPeriodicSyncRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_breez_proto_msgTypes[67]
+	mi := &file_breez_proto_msgTypes[59]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -3764,7 +3234,7 @@ func (x *RegisterPeriodicSyncRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use RegisterPeriodicSyncRequest.ProtoReflect.Descriptor instead.
 func (*RegisterPeriodicSyncRequest) Descriptor() ([]byte, []int) {
-	return file_breez_proto_rawDescGZIP(), []int{67}
+	return file_breez_proto_rawDescGZIP(), []int{59}
 }
 
 func (x *RegisterPeriodicSyncRequest) GetNotificationToken() string {
@@ -3782,7 +3252,7 @@ type RegisterPeriodicSyncResponse struct {
 
 func (x *RegisterPeriodicSyncResponse) Reset() {
 	*x = RegisterPeriodicSyncResponse{}
-	mi := &file_breez_proto_msgTypes[68]
+	mi := &file_breez_proto_msgTypes[60]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -3794,7 +3264,7 @@ func (x *RegisterPeriodicSyncResponse) String() string {
 func (*RegisterPeriodicSyncResponse) ProtoMessage() {}
 
 func (x *RegisterPeriodicSyncResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_breez_proto_msgTypes[68]
+	mi := &file_breez_proto_msgTypes[60]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -3807,7 +3277,7 @@ func (x *RegisterPeriodicSyncResponse) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use RegisterPeriodicSyncResponse.ProtoReflect.Descriptor instead.
 func (*RegisterPeriodicSyncResponse) Descriptor() ([]byte, []int) {
-	return file_breez_proto_rawDescGZIP(), []int{68}
+	return file_breez_proto_rawDescGZIP(), []int{60}
 }
 
 type BoltzReverseSwapLockupTx struct {
@@ -3820,7 +3290,7 @@ type BoltzReverseSwapLockupTx struct {
 
 func (x *BoltzReverseSwapLockupTx) Reset() {
 	*x = BoltzReverseSwapLockupTx{}
-	mi := &file_breez_proto_msgTypes[69]
+	mi := &file_breez_proto_msgTypes[61]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -3832,7 +3302,7 @@ func (x *BoltzReverseSwapLockupTx) String() string {
 func (*BoltzReverseSwapLockupTx) ProtoMessage() {}
 
 func (x *BoltzReverseSwapLockupTx) ProtoReflect() protoreflect.Message {
-	mi := &file_breez_proto_msgTypes[69]
+	mi := &file_breez_proto_msgTypes[61]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -3845,7 +3315,7 @@ func (x *BoltzReverseSwapLockupTx) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use BoltzReverseSwapLockupTx.ProtoReflect.Descriptor instead.
 func (*BoltzReverseSwapLockupTx) Descriptor() ([]byte, []int) {
-	return file_breez_proto_rawDescGZIP(), []int{69}
+	return file_breez_proto_rawDescGZIP(), []int{61}
 }
 
 func (x *BoltzReverseSwapLockupTx) GetBoltzId() string {
@@ -3880,7 +3350,7 @@ type PushTxNotificationRequest struct {
 
 func (x *PushTxNotificationRequest) Reset() {
 	*x = PushTxNotificationRequest{}
-	mi := &file_breez_proto_msgTypes[70]
+	mi := &file_breez_proto_msgTypes[62]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -3892,7 +3362,7 @@ func (x *PushTxNotificationRequest) String() string {
 func (*PushTxNotificationRequest) ProtoMessage() {}
 
 func (x *PushTxNotificationRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_breez_proto_msgTypes[70]
+	mi := &file_breez_proto_msgTypes[62]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -3905,7 +3375,7 @@ func (x *PushTxNotificationRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use PushTxNotificationRequest.ProtoReflect.Descriptor instead.
 func (*PushTxNotificationRequest) Descriptor() ([]byte, []int) {
-	return file_breez_proto_rawDescGZIP(), []int{70}
+	return file_breez_proto_rawDescGZIP(), []int{62}
 }
 
 func (x *PushTxNotificationRequest) GetDeviceId() string {
@@ -3984,7 +3454,7 @@ type PushTxNotificationResponse struct {
 
 func (x *PushTxNotificationResponse) Reset() {
 	*x = PushTxNotificationResponse{}
-	mi := &file_breez_proto_msgTypes[71]
+	mi := &file_breez_proto_msgTypes[63]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -3996,7 +3466,7 @@ func (x *PushTxNotificationResponse) String() string {
 func (*PushTxNotificationResponse) ProtoMessage() {}
 
 func (x *PushTxNotificationResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_breez_proto_msgTypes[71]
+	mi := &file_breez_proto_msgTypes[63]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -4009,7 +3479,7 @@ func (x *PushTxNotificationResponse) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use PushTxNotificationResponse.ProtoReflect.Descriptor instead.
 func (*PushTxNotificationResponse) Descriptor() ([]byte, []int) {
-	return file_breez_proto_rawDescGZIP(), []int{71}
+	return file_breez_proto_rawDescGZIP(), []int{63}
 }
 
 type BreezAppVersionsRequest struct {
@@ -4020,7 +3490,7 @@ type BreezAppVersionsRequest struct {
 
 func (x *BreezAppVersionsRequest) Reset() {
 	*x = BreezAppVersionsRequest{}
-	mi := &file_breez_proto_msgTypes[72]
+	mi := &file_breez_proto_msgTypes[64]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -4032,7 +3502,7 @@ func (x *BreezAppVersionsRequest) String() string {
 func (*BreezAppVersionsRequest) ProtoMessage() {}
 
 func (x *BreezAppVersionsRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_breez_proto_msgTypes[72]
+	mi := &file_breez_proto_msgTypes[64]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -4045,7 +3515,7 @@ func (x *BreezAppVersionsRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use BreezAppVersionsRequest.ProtoReflect.Descriptor instead.
 func (*BreezAppVersionsRequest) Descriptor() ([]byte, []int) {
-	return file_breez_proto_rawDescGZIP(), []int{72}
+	return file_breez_proto_rawDescGZIP(), []int{64}
 }
 
 type BreezAppVersionsReply struct {
@@ -4057,7 +3527,7 @@ type BreezAppVersionsReply struct {
 
 func (x *BreezAppVersionsReply) Reset() {
 	*x = BreezAppVersionsReply{}
-	mi := &file_breez_proto_msgTypes[73]
+	mi := &file_breez_proto_msgTypes[65]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -4069,7 +3539,7 @@ func (x *BreezAppVersionsReply) String() string {
 func (*BreezAppVersionsReply) ProtoMessage() {}
 
 func (x *BreezAppVersionsReply) ProtoReflect() protoreflect.Message {
-	mi := &file_breez_proto_msgTypes[73]
+	mi := &file_breez_proto_msgTypes[65]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -4082,7 +3552,7 @@ func (x *BreezAppVersionsReply) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use BreezAppVersionsReply.ProtoReflect.Descriptor instead.
 func (*BreezAppVersionsReply) Descriptor() ([]byte, []int) {
-	return file_breez_proto_rawDescGZIP(), []int{73}
+	return file_breez_proto_rawDescGZIP(), []int{65}
 }
 
 func (x *BreezAppVersionsReply) GetVersion() []string {
@@ -4100,7 +3570,7 @@ type GetReverseRoutingNodeRequest struct {
 
 func (x *GetReverseRoutingNodeRequest) Reset() {
 	*x = GetReverseRoutingNodeRequest{}
-	mi := &file_breez_proto_msgTypes[74]
+	mi := &file_breez_proto_msgTypes[66]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -4112,7 +3582,7 @@ func (x *GetReverseRoutingNodeRequest) String() string {
 func (*GetReverseRoutingNodeRequest) ProtoMessage() {}
 
 func (x *GetReverseRoutingNodeRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_breez_proto_msgTypes[74]
+	mi := &file_breez_proto_msgTypes[66]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -4125,7 +3595,7 @@ func (x *GetReverseRoutingNodeRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use GetReverseRoutingNodeRequest.ProtoReflect.Descriptor instead.
 func (*GetReverseRoutingNodeRequest) Descriptor() ([]byte, []int) {
-	return file_breez_proto_rawDescGZIP(), []int{74}
+	return file_breez_proto_rawDescGZIP(), []int{66}
 }
 
 type GetReverseRoutingNodeReply struct {
@@ -4137,7 +3607,7 @@ type GetReverseRoutingNodeReply struct {
 
 func (x *GetReverseRoutingNodeReply) Reset() {
 	*x = GetReverseRoutingNodeReply{}
-	mi := &file_breez_proto_msgTypes[75]
+	mi := &file_breez_proto_msgTypes[67]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -4149,7 +3619,7 @@ func (x *GetReverseRoutingNodeReply) String() string {
 func (*GetReverseRoutingNodeReply) ProtoMessage() {}
 
 func (x *GetReverseRoutingNodeReply) ProtoReflect() protoreflect.Message {
-	mi := &file_breez_proto_msgTypes[75]
+	mi := &file_breez_proto_msgTypes[67]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -4162,7 +3632,7 @@ func (x *GetReverseRoutingNodeReply) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use GetReverseRoutingNodeReply.ProtoReflect.Descriptor instead.
 func (*GetReverseRoutingNodeReply) Descriptor() ([]byte, []int) {
-	return file_breez_proto_rawDescGZIP(), []int{75}
+	return file_breez_proto_rawDescGZIP(), []int{67}
 }
 
 func (x *GetReverseRoutingNodeReply) GetNodeId() []byte {
@@ -4180,7 +3650,7 @@ type BreezStatusRequest struct {
 
 func (x *BreezStatusRequest) Reset() {
 	*x = BreezStatusRequest{}
-	mi := &file_breez_proto_msgTypes[76]
+	mi := &file_breez_proto_msgTypes[68]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -4192,7 +3662,7 @@ func (x *BreezStatusRequest) String() string {
 func (*BreezStatusRequest) ProtoMessage() {}
 
 func (x *BreezStatusRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_breez_proto_msgTypes[76]
+	mi := &file_breez_proto_msgTypes[68]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -4205,7 +3675,7 @@ func (x *BreezStatusRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use BreezStatusRequest.ProtoReflect.Descriptor instead.
 func (*BreezStatusRequest) Descriptor() ([]byte, []int) {
-	return file_breez_proto_rawDescGZIP(), []int{76}
+	return file_breez_proto_rawDescGZIP(), []int{68}
 }
 
 type BreezStatusReply struct {
@@ -4217,7 +3687,7 @@ type BreezStatusReply struct {
 
 func (x *BreezStatusReply) Reset() {
 	*x = BreezStatusReply{}
-	mi := &file_breez_proto_msgTypes[77]
+	mi := &file_breez_proto_msgTypes[69]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -4229,7 +3699,7 @@ func (x *BreezStatusReply) String() string {
 func (*BreezStatusReply) ProtoMessage() {}
 
 func (x *BreezStatusReply) ProtoReflect() protoreflect.Message {
-	mi := &file_breez_proto_msgTypes[77]
+	mi := &file_breez_proto_msgTypes[69]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -4242,7 +3712,7 @@ func (x *BreezStatusReply) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use BreezStatusReply.ProtoReflect.Descriptor instead.
 func (*BreezStatusReply) Descriptor() ([]byte, []int) {
-	return file_breez_proto_rawDescGZIP(), []int{77}
+	return file_breez_proto_rawDescGZIP(), []int{69}
 }
 
 func (x *BreezStatusReply) GetStatus() BreezStatusReply_BreezStatus {
@@ -4260,7 +3730,7 @@ type ChainApiServersRequest struct {
 
 func (x *ChainApiServersRequest) Reset() {
 	*x = ChainApiServersRequest{}
-	mi := &file_breez_proto_msgTypes[78]
+	mi := &file_breez_proto_msgTypes[70]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -4272,7 +3742,7 @@ func (x *ChainApiServersRequest) String() string {
 func (*ChainApiServersRequest) ProtoMessage() {}
 
 func (x *ChainApiServersRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_breez_proto_msgTypes[78]
+	mi := &file_breez_proto_msgTypes[70]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -4285,7 +3755,7 @@ func (x *ChainApiServersRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use ChainApiServersRequest.ProtoReflect.Descriptor instead.
 func (*ChainApiServersRequest) Descriptor() ([]byte, []int) {
-	return file_breez_proto_rawDescGZIP(), []int{78}
+	return file_breez_proto_rawDescGZIP(), []int{70}
 }
 
 type ChainApiServersReply struct {
@@ -4297,7 +3767,7 @@ type ChainApiServersReply struct {
 
 func (x *ChainApiServersReply) Reset() {
 	*x = ChainApiServersReply{}
-	mi := &file_breez_proto_msgTypes[79]
+	mi := &file_breez_proto_msgTypes[71]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -4309,7 +3779,7 @@ func (x *ChainApiServersReply) String() string {
 func (*ChainApiServersReply) ProtoMessage() {}
 
 func (x *ChainApiServersReply) ProtoReflect() protoreflect.Message {
-	mi := &file_breez_proto_msgTypes[79]
+	mi := &file_breez_proto_msgTypes[71]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -4322,7 +3792,7 @@ func (x *ChainApiServersReply) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use ChainApiServersReply.ProtoReflect.Descriptor instead.
 func (*ChainApiServersReply) Descriptor() ([]byte, []int) {
-	return file_breez_proto_rawDescGZIP(), []int{79}
+	return file_breez_proto_rawDescGZIP(), []int{71}
 }
 
 func (x *ChainApiServersReply) GetServers() []*ChainApiServersReply_ChainAPIServer {
@@ -4340,7 +3810,7 @@ type OrchestraConfigRequest struct {
 
 func (x *OrchestraConfigRequest) Reset() {
 	*x = OrchestraConfigRequest{}
-	mi := &file_breez_proto_msgTypes[80]
+	mi := &file_breez_proto_msgTypes[72]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -4352,7 +3822,7 @@ func (x *OrchestraConfigRequest) String() string {
 func (*OrchestraConfigRequest) ProtoMessage() {}
 
 func (x *OrchestraConfigRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_breez_proto_msgTypes[80]
+	mi := &file_breez_proto_msgTypes[72]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -4365,7 +3835,7 @@ func (x *OrchestraConfigRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use OrchestraConfigRequest.ProtoReflect.Descriptor instead.
 func (*OrchestraConfigRequest) Descriptor() ([]byte, []int) {
-	return file_breez_proto_rawDescGZIP(), []int{80}
+	return file_breez_proto_rawDescGZIP(), []int{72}
 }
 
 type OrchestraConfigReply struct {
@@ -4378,7 +3848,7 @@ type OrchestraConfigReply struct {
 
 func (x *OrchestraConfigReply) Reset() {
 	*x = OrchestraConfigReply{}
-	mi := &file_breez_proto_msgTypes[81]
+	mi := &file_breez_proto_msgTypes[73]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -4390,7 +3860,7 @@ func (x *OrchestraConfigReply) String() string {
 func (*OrchestraConfigReply) ProtoMessage() {}
 
 func (x *OrchestraConfigReply) ProtoReflect() protoreflect.Message {
-	mi := &file_breez_proto_msgTypes[81]
+	mi := &file_breez_proto_msgTypes[73]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -4403,7 +3873,7 @@ func (x *OrchestraConfigReply) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use OrchestraConfigReply.ProtoReflect.Descriptor instead.
 func (*OrchestraConfigReply) Descriptor() ([]byte, []int) {
-	return file_breez_proto_rawDescGZIP(), []int{81}
+	return file_breez_proto_rawDescGZIP(), []int{73}
 }
 
 func (x *OrchestraConfigReply) GetBaseUrl() string {
@@ -4420,74 +3890,6 @@ func (x *OrchestraConfigReply) GetApiKey() string {
 	return ""
 }
 
-type AddFundStatusReply_AddressStatus struct {
-	state         protoimpl.MessageState `protogen:"open.v1"`
-	Tx            string                 `protobuf:"bytes,1,opt,name=tx,proto3" json:"tx,omitempty"`
-	Amount        int64                  `protobuf:"varint,2,opt,name=amount,proto3" json:"amount,omitempty"`
-	Confirmed     bool                   `protobuf:"varint,3,opt,name=confirmed,proto3" json:"confirmed,omitempty"`
-	BlockHash     string                 `protobuf:"bytes,4,opt,name=blockHash,proto3" json:"blockHash,omitempty"`
-	unknownFields protoimpl.UnknownFields
-	sizeCache     protoimpl.SizeCache
-}
-
-func (x *AddFundStatusReply_AddressStatus) Reset() {
-	*x = AddFundStatusReply_AddressStatus{}
-	mi := &file_breez_proto_msgTypes[83]
-	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
-	ms.StoreMessageInfo(mi)
-}
-
-func (x *AddFundStatusReply_AddressStatus) String() string {
-	return protoimpl.X.MessageStringOf(x)
-}
-
-func (*AddFundStatusReply_AddressStatus) ProtoMessage() {}
-
-func (x *AddFundStatusReply_AddressStatus) ProtoReflect() protoreflect.Message {
-	mi := &file_breez_proto_msgTypes[83]
-	if x != nil {
-		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
-		if ms.LoadMessageInfo() == nil {
-			ms.StoreMessageInfo(mi)
-		}
-		return ms
-	}
-	return mi.MessageOf(x)
-}
-
-// Deprecated: Use AddFundStatusReply_AddressStatus.ProtoReflect.Descriptor instead.
-func (*AddFundStatusReply_AddressStatus) Descriptor() ([]byte, []int) {
-	return file_breez_proto_rawDescGZIP(), []int{38, 0}
-}
-
-func (x *AddFundStatusReply_AddressStatus) GetTx() string {
-	if x != nil {
-		return x.Tx
-	}
-	return ""
-}
-
-func (x *AddFundStatusReply_AddressStatus) GetAmount() int64 {
-	if x != nil {
-		return x.Amount
-	}
-	return 0
-}
-
-func (x *AddFundStatusReply_AddressStatus) GetConfirmed() bool {
-	if x != nil {
-		return x.Confirmed
-	}
-	return false
-}
-
-func (x *AddFundStatusReply_AddressStatus) GetBlockHash() string {
-	if x != nil {
-		return x.BlockHash
-	}
-	return ""
-}
-
 type ChainApiServersReply_ChainAPIServer struct {
 	state         protoimpl.MessageState `protogen:"open.v1"`
 	ServerType    string                 `protobuf:"bytes,1,opt,name=server_type,json=serverType,proto3" json:"server_type,omitempty"`
@@ -4498,7 +3900,7 @@ type ChainApiServersReply_ChainAPIServer struct {
 
 func (x *ChainApiServersReply_ChainAPIServer) Reset() {
 	*x = ChainApiServersReply_ChainAPIServer{}
-	mi := &file_breez_proto_msgTypes[85]
+	mi := &file_breez_proto_msgTypes[75]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -4510,7 +3912,7 @@ func (x *ChainApiServersReply_ChainAPIServer) String() string {
 func (*ChainApiServersReply_ChainAPIServer) ProtoMessage() {}
 
 func (x *ChainApiServersReply_ChainAPIServer) ProtoReflect() protoreflect.Message {
-	mi := &file_breez_proto_msgTypes[85]
+	mi := &file_breez_proto_msgTypes[75]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -4523,7 +3925,7 @@ func (x *ChainApiServersReply_ChainAPIServer) ProtoReflect() protoreflect.Messag
 
 // Deprecated: Use ChainApiServersReply_ChainAPIServer.ProtoReflect.Descriptor instead.
 func (*ChainApiServersReply_ChainAPIServer) Descriptor() ([]byte, []int) {
-	return file_breez_proto_rawDescGZIP(), []int{79, 0}
+	return file_breez_proto_rawDescGZIP(), []int{71, 0}
 }
 
 func (x *ChainApiServersReply_ChainAPIServer) GetServerType() string {
@@ -4660,36 +4062,7 @@ const file_breez_proto_rawDesc = "" +
 	"\x05image\x18\x02 \x01(\fR\x05image\"4\n" +
 	"\x1aUpdateChannelPolicyRequest\x12\x16\n" +
 	"\x06pubKey\x18\x01 \x01(\tR\x06pubKey\"\x1a\n" +
-	"\x18UpdateChannelPolicyReply\"\xa0\x01\n" +
-	"\x12AddFundInitRequest\x12\x16\n" +
-	"\x06nodeID\x18\x01 \x01(\tR\x06nodeID\x12,\n" +
-	"\x11notificationToken\x18\x02 \x01(\tR\x11notificationToken\x12\x16\n" +
-	"\x06pubkey\x18\x03 \x01(\fR\x06pubkey\x12\x12\n" +
-	"\x04hash\x18\x04 \x01(\fR\x04hash\x12\x18\n" +
-	"\aversion\x18\x05 \x01(\x05R\aversion\"\x8e\x02\n" +
-	"\x10AddFundInitReply\x12\x18\n" +
-	"\aaddress\x18\x01 \x01(\tR\aaddress\x12\x16\n" +
-	"\x06pubkey\x18\x02 \x01(\fR\x06pubkey\x12\x1e\n" +
-	"\n" +
-	"lockHeight\x18\x03 \x01(\x03R\n" +
-	"lockHeight\x12,\n" +
-	"\x11maxAllowedDeposit\x18\x04 \x01(\x03R\x11maxAllowedDeposit\x12\"\n" +
-	"\ferrorMessage\x18\x05 \x01(\tR\ferrorMessage\x12(\n" +
-	"\x0frequiredReserve\x18\x06 \x01(\x03R\x0frequiredReserve\x12,\n" +
-	"\x11minAllowedDeposit\x18\a \x01(\x03R\x11minAllowedDeposit\"b\n" +
-	"\x14AddFundStatusRequest\x12\x1c\n" +
-	"\taddresses\x18\x01 \x03(\tR\taddresses\x12,\n" +
-	"\x11notificationToken\x18\x02 \x01(\tR\x11notificationToken\"\xb4\x02\n" +
-	"\x12AddFundStatusReply\x12C\n" +
-	"\bstatuses\x18\x01 \x03(\v2'.breez.AddFundStatusReply.StatusesEntryR\bstatuses\x1as\n" +
-	"\rAddressStatus\x12\x0e\n" +
-	"\x02tx\x18\x01 \x01(\tR\x02tx\x12\x16\n" +
-	"\x06amount\x18\x02 \x01(\x03R\x06amount\x12\x1c\n" +
-	"\tconfirmed\x18\x03 \x01(\bR\tconfirmed\x12\x1c\n" +
-	"\tblockHash\x18\x04 \x01(\tR\tblockHash\x1ad\n" +
-	"\rStatusesEntry\x12\x10\n" +
-	"\x03key\x18\x01 \x01(\tR\x03key\x12=\n" +
-	"\x05value\x18\x02 \x01(\v2'.breez.AddFundStatusReply.AddressStatusR\x05value:\x028\x01\"E\n" +
+	"\x18UpdateChannelPolicyReply\"E\n" +
 	"\x11RemoveFundRequest\x12\x18\n" +
 	"\aaddress\x18\x01 \x01(\tR\aaddress\x12\x16\n" +
 	"\x06amount\x18\x02 \x01(\x03R\x06amount\"]\n" +
@@ -4699,27 +4072,6 @@ const file_breez_proto_rawDesc = "" +
 	"\x19RedeemRemovedFundsRequest\x12 \n" +
 	"\vpaymenthash\x18\x01 \x01(\tR\vpaymenthash\"-\n" +
 	"\x17RedeemRemovedFundsReply\x12\x12\n" +
-	"\x04txid\x18\x01 \x01(\tR\x04txid\"?\n" +
-	"\x15GetSwapPaymentRequest\x12&\n" +
-	"\x0epaymentRequest\x18\x01 \x01(\tR\x0epaymentRequest\"\xa4\x02\n" +
-	"\x13GetSwapPaymentReply\x12\"\n" +
-	"\fpaymentError\x18\x01 \x01(\tR\fpaymentError\x120\n" +
-	"\x14funds_exceeded_limit\x18\x02 \x01(\bR\x12fundsExceededLimit\x12C\n" +
-	"\n" +
-	"swap_error\x18\x03 \x01(\x0e2$.breez.GetSwapPaymentReply.SwapErrorR\tswapError\"r\n" +
-	"\tSwapError\x12\f\n" +
-	"\bNO_ERROR\x10\x00\x12\x16\n" +
-	"\x12FUNDS_EXCEED_LIMIT\x10\x01\x12\x10\n" +
-	"\fTX_TOO_SMALL\x10\x02\x12\x1b\n" +
-	"\x17INVOICE_AMOUNT_MISMATCH\x10\x03\x12\x10\n" +
-	"\fSWAP_EXPIRED\x10\x04\"y\n" +
-	"\x18RedeemSwapPaymentRequest\x12\x1a\n" +
-	"\bpreimage\x18\x01 \x01(\fR\bpreimage\x12\x1f\n" +
-	"\vtarget_conf\x18\x02 \x01(\x05R\n" +
-	"targetConf\x12 \n" +
-	"\fsat_per_byte\x18\x03 \x01(\x03R\n" +
-	"satPerByte\",\n" +
-	"\x16RedeemSwapPaymentReply\x12\x12\n" +
 	"\x04txid\x18\x01 \x01(\tR\x04txid\"O\n" +
 	"\x0fRegisterRequest\x12\x1a\n" +
 	"\bdeviceID\x18\x01 \x01(\tR\bdeviceID\x12 \n" +
@@ -4846,21 +4198,14 @@ const file_breez_proto_rawDesc = "" +
 	"\aLSPList\x12\x15.breez.LSPListRequest\x1a\x13.breez.LSPListReply\"\x00\x12C\n" +
 	"\vLSPFullList\x12\x19.breez.LSPFullListRequest\x1a\x17.breez.LSPFullListReply\"\x00\x12O\n" +
 	"\x0fRegisterPayment\x12\x1d.breez.RegisterPaymentRequest\x1a\x1b.breez.RegisterPaymentReply\"\x00\x12I\n" +
-	"\rCheckChannels\x12\x1b.breez.CheckChannelsRequest\x1a\x19.breez.CheckChannelsReply\"\x002\xe9\x04\n" +
+	"\rCheckChannels\x12\x1b.breez.CheckChannelsRequest\x1a\x19.breez.CheckChannelsReply\"\x002\x8b\x03\n" +
 	"\vFundManager\x12[\n" +
-	"\x13UpdateChannelPolicy\x12!.breez.UpdateChannelPolicyRequest\x1a\x1f.breez.UpdateChannelPolicyReply\"\x00\x12C\n" +
-	"\vAddFundInit\x12\x19.breez.AddFundInitRequest\x1a\x17.breez.AddFundInitReply\"\x00\x12I\n" +
-	"\rAddFundStatus\x12\x1b.breez.AddFundStatusRequest\x1a\x19.breez.AddFundStatusReply\"\x00\x12@\n" +
+	"\x13UpdateChannelPolicy\x12!.breez.UpdateChannelPolicyRequest\x1a\x1f.breez.UpdateChannelPolicyReply\"\x00\x12@\n" +
 	"\n" +
 	"RemoveFund\x12\x18.breez.RemoveFundRequest\x1a\x16.breez.RemoveFundReply\"\x00\x12X\n" +
-	"\x12RedeemRemovedFunds\x12 .breez.RedeemRemovedFundsRequest\x1a\x1e.breez.RedeemRemovedFundsReply\"\x00\x12L\n" +
-	"\x0eGetSwapPayment\x12\x1c.breez.GetSwapPaymentRequest\x1a\x1a.breez.GetSwapPaymentReply\"\x00\x12\x82\x01\n" +
-	"\x1fRegisterTransactionConfirmation\x12-.breez.RegisterTransactionConfirmationRequest\x1a..breez.RegisterTransactionConfirmationResponse\"\x002\xa1\x03\n" +
-	"\aSwapper\x12C\n" +
-	"\vAddFundInit\x12\x19.breez.AddFundInitRequest\x1a\x17.breez.AddFundInitReply\"\x00\x12I\n" +
-	"\rAddFundStatus\x12\x1b.breez.AddFundStatusRequest\x1a\x19.breez.AddFundStatusReply\"\x00\x12L\n" +
-	"\x0eGetSwapPayment\x12\x1c.breez.GetSwapPaymentRequest\x1a\x1a.breez.GetSwapPaymentReply\"\x00\x12U\n" +
-	"\x11RedeemSwapPayment\x12\x1f.breez.RedeemSwapPaymentRequest\x1a\x1d.breez.RedeemSwapPaymentReply\"\x00\x12a\n" +
+	"\x12RedeemRemovedFunds\x12 .breez.RedeemRemovedFundsRequest\x1a\x1e.breez.RedeemRemovedFundsReply\"\x00\x12\x82\x01\n" +
+	"\x1fRegisterTransactionConfirmation\x12-.breez.RegisterTransactionConfirmationRequest\x1a..breez.RegisterTransactionConfirmationResponse\"\x002l\n" +
+	"\aSwapper\x12a\n" +
 	"\x15GetReverseRoutingNode\x12#.breez.GetReverseRoutingNodeRequest\x1a!.breez.GetReverseRoutingNodeReply\"\x002\xa7\x02\n" +
 	"\x0eTaprootSwapper\x12C\n" +
 	"\n" +
@@ -4903,205 +4248,177 @@ func file_breez_proto_rawDescGZIP() []byte {
 	return file_breez_proto_rawDescData
 }
 
-var file_breez_proto_enumTypes = make([]protoimpl.EnumInfo, 4)
-var file_breez_proto_msgTypes = make([]protoimpl.MessageInfo, 86)
+var file_breez_proto_enumTypes = make([]protoimpl.EnumInfo, 3)
+var file_breez_proto_msgTypes = make([]protoimpl.MessageInfo, 76)
 var file_breez_proto_goTypes = []any{
-	(GetSwapPaymentReply_SwapError)(0),                           // 0: breez.GetSwapPaymentReply.SwapError
-	(JoinCTPSessionRequest_PartyType)(0),                         // 1: breez.JoinCTPSessionRequest.PartyType
-	(RegisterTransactionConfirmationRequest_NotificationType)(0), // 2: breez.RegisterTransactionConfirmationRequest.NotificationType
-	(BreezStatusReply_BreezStatus)(0),                            // 3: breez.BreezStatusReply.BreezStatus
-	(*CreateSwapRequest)(nil),                                    // 4: breez.CreateSwapRequest
-	(*CreateSwapResponse)(nil),                                   // 5: breez.CreateSwapResponse
-	(*PaySwapRequest)(nil),                                       // 6: breez.PaySwapRequest
-	(*PaySwapResponse)(nil),                                      // 7: breez.PaySwapResponse
-	(*RefundSwapRequest)(nil),                                    // 8: breez.RefundSwapRequest
-	(*RefundSwapResponse)(nil),                                   // 9: breez.RefundSwapResponse
-	(*SwapParameters)(nil),                                       // 10: breez.SwapParameters
-	(*SwapParametersRequest)(nil),                                // 11: breez.SwapParametersRequest
-	(*SwapParametersResponse)(nil),                               // 12: breez.SwapParametersResponse
-	(*SignUrlRequest)(nil),                                       // 13: breez.SignUrlRequest
-	(*SignUrlResponse)(nil),                                      // 14: breez.SignUrlResponse
-	(*InactiveNotifyRequest)(nil),                                // 15: breez.InactiveNotifyRequest
-	(*InactiveNotifyResponse)(nil),                               // 16: breez.InactiveNotifyResponse
-	(*RegisterPaymentNotificationRequest)(nil),                   // 17: breez.RegisterPaymentNotificationRequest
-	(*RegisterPaymentNotificationResponse)(nil),                  // 18: breez.RegisterPaymentNotificationResponse
-	(*RemovePaymentNotificationRequest)(nil),                     // 19: breez.RemovePaymentNotificationRequest
-	(*RemovePaymentNotificationResponse)(nil),                    // 20: breez.RemovePaymentNotificationResponse
-	(*ReceiverInfoRequest)(nil),                                  // 21: breez.ReceiverInfoRequest
-	(*ReceiverInfoReply)(nil),                                    // 22: breez.ReceiverInfoReply
-	(*RatesRequest)(nil),                                         // 23: breez.RatesRequest
-	(*Rate)(nil),                                                 // 24: breez.Rate
-	(*RatesReply)(nil),                                           // 25: breez.RatesReply
-	(*LSPListRequest)(nil),                                       // 26: breez.LSPListRequest
-	(*LSPFullListRequest)(nil),                                   // 27: breez.LSPFullListRequest
-	(*LSPInformation)(nil),                                       // 28: breez.LSPInformation
-	(*OpeningFeeParams)(nil),                                     // 29: breez.OpeningFeeParams
-	(*LSPListReply)(nil),                                         // 30: breez.LSPListReply
-	(*LSPFullListReply)(nil),                                     // 31: breez.LSPFullListReply
-	(*RegisterPaymentRequest)(nil),                               // 32: breez.RegisterPaymentRequest
-	(*RegisterPaymentReply)(nil),                                 // 33: breez.RegisterPaymentReply
-	(*CheckChannelsRequest)(nil),                                 // 34: breez.CheckChannelsRequest
-	(*CheckChannelsReply)(nil),                                   // 35: breez.CheckChannelsReply
-	(*Captcha)(nil),                                              // 36: breez.Captcha
-	(*UpdateChannelPolicyRequest)(nil),                           // 37: breez.UpdateChannelPolicyRequest
-	(*UpdateChannelPolicyReply)(nil),                             // 38: breez.UpdateChannelPolicyReply
-	(*AddFundInitRequest)(nil),                                   // 39: breez.AddFundInitRequest
-	(*AddFundInitReply)(nil),                                     // 40: breez.AddFundInitReply
-	(*AddFundStatusRequest)(nil),                                 // 41: breez.AddFundStatusRequest
-	(*AddFundStatusReply)(nil),                                   // 42: breez.AddFundStatusReply
-	(*RemoveFundRequest)(nil),                                    // 43: breez.RemoveFundRequest
-	(*RemoveFundReply)(nil),                                      // 44: breez.RemoveFundReply
-	(*RedeemRemovedFundsRequest)(nil),                            // 45: breez.RedeemRemovedFundsRequest
-	(*RedeemRemovedFundsReply)(nil),                              // 46: breez.RedeemRemovedFundsReply
-	(*GetSwapPaymentRequest)(nil),                                // 47: breez.GetSwapPaymentRequest
-	(*GetSwapPaymentReply)(nil),                                  // 48: breez.GetSwapPaymentReply
-	(*RedeemSwapPaymentRequest)(nil),                             // 49: breez.RedeemSwapPaymentRequest
-	(*RedeemSwapPaymentReply)(nil),                               // 50: breez.RedeemSwapPaymentReply
-	(*RegisterRequest)(nil),                                      // 51: breez.RegisterRequest
-	(*RegisterReply)(nil),                                        // 52: breez.RegisterReply
-	(*PaymentRequest)(nil),                                       // 53: breez.PaymentRequest
-	(*InvoiceReply)(nil),                                         // 54: breez.InvoiceReply
-	(*UploadFileRequest)(nil),                                    // 55: breez.UploadFileRequest
-	(*UploadFileReply)(nil),                                      // 56: breez.UploadFileReply
-	(*PingRequest)(nil),                                          // 57: breez.PingRequest
-	(*PingReply)(nil),                                            // 58: breez.PingReply
-	(*OrderRequest)(nil),                                         // 59: breez.OrderRequest
-	(*OrderReply)(nil),                                           // 60: breez.OrderReply
-	(*SetNodeInfoRequest)(nil),                                   // 61: breez.SetNodeInfoRequest
-	(*SetNodeInfoResponse)(nil),                                  // 62: breez.SetNodeInfoResponse
-	(*GetNodeInfoRequest)(nil),                                   // 63: breez.GetNodeInfoRequest
-	(*GetNodeInfoResponse)(nil),                                  // 64: breez.GetNodeInfoResponse
-	(*JoinCTPSessionRequest)(nil),                                // 65: breez.JoinCTPSessionRequest
-	(*JoinCTPSessionResponse)(nil),                               // 66: breez.JoinCTPSessionResponse
-	(*TerminateCTPSessionRequest)(nil),                           // 67: breez.TerminateCTPSessionRequest
-	(*TerminateCTPSessionResponse)(nil),                          // 68: breez.TerminateCTPSessionResponse
-	(*RegisterTransactionConfirmationRequest)(nil),               // 69: breez.RegisterTransactionConfirmationRequest
-	(*RegisterTransactionConfirmationResponse)(nil),              // 70: breez.RegisterTransactionConfirmationResponse
-	(*RegisterPeriodicSyncRequest)(nil),                          // 71: breez.RegisterPeriodicSyncRequest
-	(*RegisterPeriodicSyncResponse)(nil),                         // 72: breez.RegisterPeriodicSyncResponse
-	(*BoltzReverseSwapLockupTx)(nil),                             // 73: breez.BoltzReverseSwapLockupTx
-	(*PushTxNotificationRequest)(nil),                            // 74: breez.PushTxNotificationRequest
-	(*PushTxNotificationResponse)(nil),                           // 75: breez.PushTxNotificationResponse
-	(*BreezAppVersionsRequest)(nil),                              // 76: breez.BreezAppVersionsRequest
-	(*BreezAppVersionsReply)(nil),                                // 77: breez.BreezAppVersionsReply
-	(*GetReverseRoutingNodeRequest)(nil),                         // 78: breez.GetReverseRoutingNodeRequest
-	(*GetReverseRoutingNodeReply)(nil),                           // 79: breez.GetReverseRoutingNodeReply
-	(*BreezStatusRequest)(nil),                                   // 80: breez.BreezStatusRequest
-	(*BreezStatusReply)(nil),                                     // 81: breez.BreezStatusReply
-	(*ChainApiServersRequest)(nil),                               // 82: breez.ChainApiServersRequest
-	(*ChainApiServersReply)(nil),                                 // 83: breez.ChainApiServersReply
-	(*OrchestraConfigRequest)(nil),                               // 84: breez.OrchestraConfigRequest
-	(*OrchestraConfigReply)(nil),                                 // 85: breez.OrchestraConfigReply
-	nil,                                                          // 86: breez.LSPListReply.LspsEntry
-	(*AddFundStatusReply_AddressStatus)(nil),                     // 87: breez.AddFundStatusReply.AddressStatus
-	nil,                                                          // 88: breez.AddFundStatusReply.StatusesEntry
-	(*ChainApiServersReply_ChainAPIServer)(nil),                  // 89: breez.ChainApiServersReply.ChainAPIServer
+	(JoinCTPSessionRequest_PartyType)(0),                         // 0: breez.JoinCTPSessionRequest.PartyType
+	(RegisterTransactionConfirmationRequest_NotificationType)(0), // 1: breez.RegisterTransactionConfirmationRequest.NotificationType
+	(BreezStatusReply_BreezStatus)(0),                            // 2: breez.BreezStatusReply.BreezStatus
+	(*CreateSwapRequest)(nil),                                    // 3: breez.CreateSwapRequest
+	(*CreateSwapResponse)(nil),                                   // 4: breez.CreateSwapResponse
+	(*PaySwapRequest)(nil),                                       // 5: breez.PaySwapRequest
+	(*PaySwapResponse)(nil),                                      // 6: breez.PaySwapResponse
+	(*RefundSwapRequest)(nil),                                    // 7: breez.RefundSwapRequest
+	(*RefundSwapResponse)(nil),                                   // 8: breez.RefundSwapResponse
+	(*SwapParameters)(nil),                                       // 9: breez.SwapParameters
+	(*SwapParametersRequest)(nil),                                // 10: breez.SwapParametersRequest
+	(*SwapParametersResponse)(nil),                               // 11: breez.SwapParametersResponse
+	(*SignUrlRequest)(nil),                                       // 12: breez.SignUrlRequest
+	(*SignUrlResponse)(nil),                                      // 13: breez.SignUrlResponse
+	(*InactiveNotifyRequest)(nil),                                // 14: breez.InactiveNotifyRequest
+	(*InactiveNotifyResponse)(nil),                               // 15: breez.InactiveNotifyResponse
+	(*RegisterPaymentNotificationRequest)(nil),                   // 16: breez.RegisterPaymentNotificationRequest
+	(*RegisterPaymentNotificationResponse)(nil),                  // 17: breez.RegisterPaymentNotificationResponse
+	(*RemovePaymentNotificationRequest)(nil),                     // 18: breez.RemovePaymentNotificationRequest
+	(*RemovePaymentNotificationResponse)(nil),                    // 19: breez.RemovePaymentNotificationResponse
+	(*ReceiverInfoRequest)(nil),                                  // 20: breez.ReceiverInfoRequest
+	(*ReceiverInfoReply)(nil),                                    // 21: breez.ReceiverInfoReply
+	(*RatesRequest)(nil),                                         // 22: breez.RatesRequest
+	(*Rate)(nil),                                                 // 23: breez.Rate
+	(*RatesReply)(nil),                                           // 24: breez.RatesReply
+	(*LSPListRequest)(nil),                                       // 25: breez.LSPListRequest
+	(*LSPFullListRequest)(nil),                                   // 26: breez.LSPFullListRequest
+	(*LSPInformation)(nil),                                       // 27: breez.LSPInformation
+	(*OpeningFeeParams)(nil),                                     // 28: breez.OpeningFeeParams
+	(*LSPListReply)(nil),                                         // 29: breez.LSPListReply
+	(*LSPFullListReply)(nil),                                     // 30: breez.LSPFullListReply
+	(*RegisterPaymentRequest)(nil),                               // 31: breez.RegisterPaymentRequest
+	(*RegisterPaymentReply)(nil),                                 // 32: breez.RegisterPaymentReply
+	(*CheckChannelsRequest)(nil),                                 // 33: breez.CheckChannelsRequest
+	(*CheckChannelsReply)(nil),                                   // 34: breez.CheckChannelsReply
+	(*Captcha)(nil),                                              // 35: breez.Captcha
+	(*UpdateChannelPolicyRequest)(nil),                           // 36: breez.UpdateChannelPolicyRequest
+	(*UpdateChannelPolicyReply)(nil),                             // 37: breez.UpdateChannelPolicyReply
+	(*RemoveFundRequest)(nil),                                    // 38: breez.RemoveFundRequest
+	(*RemoveFundReply)(nil),                                      // 39: breez.RemoveFundReply
+	(*RedeemRemovedFundsRequest)(nil),                            // 40: breez.RedeemRemovedFundsRequest
+	(*RedeemRemovedFundsReply)(nil),                              // 41: breez.RedeemRemovedFundsReply
+	(*RegisterRequest)(nil),                                      // 42: breez.RegisterRequest
+	(*RegisterReply)(nil),                                        // 43: breez.RegisterReply
+	(*PaymentRequest)(nil),                                       // 44: breez.PaymentRequest
+	(*InvoiceReply)(nil),                                         // 45: breez.InvoiceReply
+	(*UploadFileRequest)(nil),                                    // 46: breez.UploadFileRequest
+	(*UploadFileReply)(nil),                                      // 47: breez.UploadFileReply
+	(*PingRequest)(nil),                                          // 48: breez.PingRequest
+	(*PingReply)(nil),                                            // 49: breez.PingReply
+	(*OrderRequest)(nil),                                         // 50: breez.OrderRequest
+	(*OrderReply)(nil),                                           // 51: breez.OrderReply
+	(*SetNodeInfoRequest)(nil),                                   // 52: breez.SetNodeInfoRequest
+	(*SetNodeInfoResponse)(nil),                                  // 53: breez.SetNodeInfoResponse
+	(*GetNodeInfoRequest)(nil),                                   // 54: breez.GetNodeInfoRequest
+	(*GetNodeInfoResponse)(nil),                                  // 55: breez.GetNodeInfoResponse
+	(*JoinCTPSessionRequest)(nil),                                // 56: breez.JoinCTPSessionRequest
+	(*JoinCTPSessionResponse)(nil),                               // 57: breez.JoinCTPSessionResponse
+	(*TerminateCTPSessionRequest)(nil),                           // 58: breez.TerminateCTPSessionRequest
+	(*TerminateCTPSessionResponse)(nil),                          // 59: breez.TerminateCTPSessionResponse
+	(*RegisterTransactionConfirmationRequest)(nil),               // 60: breez.RegisterTransactionConfirmationRequest
+	(*RegisterTransactionConfirmationResponse)(nil),              // 61: breez.RegisterTransactionConfirmationResponse
+	(*RegisterPeriodicSyncRequest)(nil),                          // 62: breez.RegisterPeriodicSyncRequest
+	(*RegisterPeriodicSyncResponse)(nil),                         // 63: breez.RegisterPeriodicSyncResponse
+	(*BoltzReverseSwapLockupTx)(nil),                             // 64: breez.BoltzReverseSwapLockupTx
+	(*PushTxNotificationRequest)(nil),                            // 65: breez.PushTxNotificationRequest
+	(*PushTxNotificationResponse)(nil),                           // 66: breez.PushTxNotificationResponse
+	(*BreezAppVersionsRequest)(nil),                              // 67: breez.BreezAppVersionsRequest
+	(*BreezAppVersionsReply)(nil),                                // 68: breez.BreezAppVersionsReply
+	(*GetReverseRoutingNodeRequest)(nil),                         // 69: breez.GetReverseRoutingNodeRequest
+	(*GetReverseRoutingNodeReply)(nil),                           // 70: breez.GetReverseRoutingNodeReply
+	(*BreezStatusRequest)(nil),                                   // 71: breez.BreezStatusRequest
+	(*BreezStatusReply)(nil),                                     // 72: breez.BreezStatusReply
+	(*ChainApiServersRequest)(nil),                               // 73: breez.ChainApiServersRequest
+	(*ChainApiServersReply)(nil),                                 // 74: breez.ChainApiServersReply
+	(*OrchestraConfigRequest)(nil),                               // 75: breez.OrchestraConfigRequest
+	(*OrchestraConfigReply)(nil),                                 // 76: breez.OrchestraConfigReply
+	nil,                                                          // 77: breez.LSPListReply.LspsEntry
+	(*ChainApiServersReply_ChainAPIServer)(nil),                  // 78: breez.ChainApiServersReply.ChainAPIServer
 }
 var file_breez_proto_depIdxs = []int32{
-	10, // 0: breez.CreateSwapResponse.parameters:type_name -> breez.SwapParameters
-	10, // 1: breez.SwapParametersResponse.parameters:type_name -> breez.SwapParameters
-	24, // 2: breez.RatesReply.rates:type_name -> breez.Rate
-	29, // 3: breez.LSPInformation.opening_fee_params_menu:type_name -> breez.OpeningFeeParams
-	86, // 4: breez.LSPListReply.lsps:type_name -> breez.LSPListReply.LspsEntry
-	28, // 5: breez.LSPFullListReply.lsps:type_name -> breez.LSPInformation
-	88, // 6: breez.AddFundStatusReply.statuses:type_name -> breez.AddFundStatusReply.StatusesEntry
-	0,  // 7: breez.GetSwapPaymentReply.swap_error:type_name -> breez.GetSwapPaymentReply.SwapError
-	1,  // 8: breez.JoinCTPSessionRequest.partyType:type_name -> breez.JoinCTPSessionRequest.PartyType
-	2,  // 9: breez.RegisterTransactionConfirmationRequest.notificationType:type_name -> breez.RegisterTransactionConfirmationRequest.NotificationType
-	73, // 10: breez.PushTxNotificationRequest.boltz_reverse_swap_lockup_tx_info:type_name -> breez.BoltzReverseSwapLockupTx
-	3,  // 11: breez.BreezStatusReply.status:type_name -> breez.BreezStatusReply.BreezStatus
-	89, // 12: breez.ChainApiServersReply.servers:type_name -> breez.ChainApiServersReply.ChainAPIServer
-	28, // 13: breez.LSPListReply.LspsEntry.value:type_name -> breez.LSPInformation
-	87, // 14: breez.AddFundStatusReply.StatusesEntry.value:type_name -> breez.AddFundStatusReply.AddressStatus
-	51, // 15: breez.Invoicer.RegisterDevice:input_type -> breez.RegisterRequest
-	53, // 16: breez.Invoicer.SendInvoice:input_type -> breez.PaymentRequest
-	59, // 17: breez.CardOrderer.Order:input_type -> breez.OrderRequest
-	51, // 18: breez.Pos.RegisterDevice:input_type -> breez.RegisterRequest
-	55, // 19: breez.Pos.UploadLogo:input_type -> breez.UploadFileRequest
-	57, // 20: breez.Information.Ping:input_type -> breez.PingRequest
-	23, // 21: breez.Information.Rates:input_type -> breez.RatesRequest
-	76, // 22: breez.Information.BreezAppVersions:input_type -> breez.BreezAppVersionsRequest
-	21, // 23: breez.Information.ReceiverInfo:input_type -> breez.ReceiverInfoRequest
-	82, // 24: breez.Information.ChainApiServers:input_type -> breez.ChainApiServersRequest
-	84, // 25: breez.Information.OrchestraConfig:input_type -> breez.OrchestraConfigRequest
-	26, // 26: breez.ChannelOpener.LSPList:input_type -> breez.LSPListRequest
-	27, // 27: breez.ChannelOpener.LSPFullList:input_type -> breez.LSPFullListRequest
-	32, // 28: breez.ChannelOpener.RegisterPayment:input_type -> breez.RegisterPaymentRequest
-	34, // 29: breez.ChannelOpener.CheckChannels:input_type -> breez.CheckChannelsRequest
-	37, // 30: breez.FundManager.UpdateChannelPolicy:input_type -> breez.UpdateChannelPolicyRequest
-	39, // 31: breez.FundManager.AddFundInit:input_type -> breez.AddFundInitRequest
-	41, // 32: breez.FundManager.AddFundStatus:input_type -> breez.AddFundStatusRequest
-	43, // 33: breez.FundManager.RemoveFund:input_type -> breez.RemoveFundRequest
-	45, // 34: breez.FundManager.RedeemRemovedFunds:input_type -> breez.RedeemRemovedFundsRequest
-	47, // 35: breez.FundManager.GetSwapPayment:input_type -> breez.GetSwapPaymentRequest
-	69, // 36: breez.FundManager.RegisterTransactionConfirmation:input_type -> breez.RegisterTransactionConfirmationRequest
-	39, // 37: breez.Swapper.AddFundInit:input_type -> breez.AddFundInitRequest
-	41, // 38: breez.Swapper.AddFundStatus:input_type -> breez.AddFundStatusRequest
-	47, // 39: breez.Swapper.GetSwapPayment:input_type -> breez.GetSwapPaymentRequest
-	49, // 40: breez.Swapper.RedeemSwapPayment:input_type -> breez.RedeemSwapPaymentRequest
-	78, // 41: breez.Swapper.GetReverseRoutingNode:input_type -> breez.GetReverseRoutingNodeRequest
-	4,  // 42: breez.TaprootSwapper.CreateSwap:input_type -> breez.CreateSwapRequest
-	6,  // 43: breez.TaprootSwapper.PaySwap:input_type -> breez.PaySwapRequest
-	8,  // 44: breez.TaprootSwapper.RefundSwap:input_type -> breez.RefundSwapRequest
-	11, // 45: breez.TaprootSwapper.SwapParameters:input_type -> breez.SwapParametersRequest
-	65, // 46: breez.CTP.JoinCTPSession:input_type -> breez.JoinCTPSessionRequest
-	67, // 47: breez.CTP.TerminateCTPSession:input_type -> breez.TerminateCTPSessionRequest
-	61, // 48: breez.NodeInfo.SetNodeInfo:input_type -> breez.SetNodeInfoRequest
-	63, // 49: breez.NodeInfo.GetNodeInfo:input_type -> breez.GetNodeInfoRequest
-	71, // 50: breez.SyncNotifier.RegisterPeriodicSync:input_type -> breez.RegisterPeriodicSyncRequest
-	74, // 51: breez.PushTxNotifier.RegisterTxNotification:input_type -> breez.PushTxNotificationRequest
-	15, // 52: breez.InactiveNotifier.InactiveNotify:input_type -> breez.InactiveNotifyRequest
-	17, // 53: breez.PaymentNotifier.RegisterPaymentNotification:input_type -> breez.RegisterPaymentNotificationRequest
-	19, // 54: breez.PaymentNotifier.RemovePaymentNotification:input_type -> breez.RemovePaymentNotificationRequest
-	13, // 55: breez.Signer.SignUrl:input_type -> breez.SignUrlRequest
-	80, // 56: breez.Support.BreezStatus:input_type -> breez.BreezStatusRequest
-	52, // 57: breez.Invoicer.RegisterDevice:output_type -> breez.RegisterReply
-	54, // 58: breez.Invoicer.SendInvoice:output_type -> breez.InvoiceReply
-	60, // 59: breez.CardOrderer.Order:output_type -> breez.OrderReply
-	52, // 60: breez.Pos.RegisterDevice:output_type -> breez.RegisterReply
-	56, // 61: breez.Pos.UploadLogo:output_type -> breez.UploadFileReply
-	58, // 62: breez.Information.Ping:output_type -> breez.PingReply
-	25, // 63: breez.Information.Rates:output_type -> breez.RatesReply
-	77, // 64: breez.Information.BreezAppVersions:output_type -> breez.BreezAppVersionsReply
-	22, // 65: breez.Information.ReceiverInfo:output_type -> breez.ReceiverInfoReply
-	83, // 66: breez.Information.ChainApiServers:output_type -> breez.ChainApiServersReply
-	85, // 67: breez.Information.OrchestraConfig:output_type -> breez.OrchestraConfigReply
-	30, // 68: breez.ChannelOpener.LSPList:output_type -> breez.LSPListReply
-	31, // 69: breez.ChannelOpener.LSPFullList:output_type -> breez.LSPFullListReply
-	33, // 70: breez.ChannelOpener.RegisterPayment:output_type -> breez.RegisterPaymentReply
-	35, // 71: breez.ChannelOpener.CheckChannels:output_type -> breez.CheckChannelsReply
-	38, // 72: breez.FundManager.UpdateChannelPolicy:output_type -> breez.UpdateChannelPolicyReply
-	40, // 73: breez.FundManager.AddFundInit:output_type -> breez.AddFundInitReply
-	42, // 74: breez.FundManager.AddFundStatus:output_type -> breez.AddFundStatusReply
-	44, // 75: breez.FundManager.RemoveFund:output_type -> breez.RemoveFundReply
-	46, // 76: breez.FundManager.RedeemRemovedFunds:output_type -> breez.RedeemRemovedFundsReply
-	48, // 77: breez.FundManager.GetSwapPayment:output_type -> breez.GetSwapPaymentReply
-	70, // 78: breez.FundManager.RegisterTransactionConfirmation:output_type -> breez.RegisterTransactionConfirmationResponse
-	40, // 79: breez.Swapper.AddFundInit:output_type -> breez.AddFundInitReply
-	42, // 80: breez.Swapper.AddFundStatus:output_type -> breez.AddFundStatusReply
-	48, // 81: breez.Swapper.GetSwapPayment:output_type -> breez.GetSwapPaymentReply
-	50, // 82: breez.Swapper.RedeemSwapPayment:output_type -> breez.RedeemSwapPaymentReply
-	79, // 83: breez.Swapper.GetReverseRoutingNode:output_type -> breez.GetReverseRoutingNodeReply
-	5,  // 84: breez.TaprootSwapper.CreateSwap:output_type -> breez.CreateSwapResponse
-	7,  // 85: breez.TaprootSwapper.PaySwap:output_type -> breez.PaySwapResponse
-	9,  // 86: breez.TaprootSwapper.RefundSwap:output_type -> breez.RefundSwapResponse
-	12, // 87: breez.TaprootSwapper.SwapParameters:output_type -> breez.SwapParametersResponse
-	66, // 88: breez.CTP.JoinCTPSession:output_type -> breez.JoinCTPSessionResponse
-	68, // 89: breez.CTP.TerminateCTPSession:output_type -> breez.TerminateCTPSessionResponse
-	62, // 90: breez.NodeInfo.SetNodeInfo:output_type -> breez.SetNodeInfoResponse
-	64, // 91: breez.NodeInfo.GetNodeInfo:output_type -> breez.GetNodeInfoResponse
-	72, // 92: breez.SyncNotifier.RegisterPeriodicSync:output_type -> breez.RegisterPeriodicSyncResponse
-	75, // 93: breez.PushTxNotifier.RegisterTxNotification:output_type -> breez.PushTxNotificationResponse
-	16, // 94: breez.InactiveNotifier.InactiveNotify:output_type -> breez.InactiveNotifyResponse
-	18, // 95: breez.PaymentNotifier.RegisterPaymentNotification:output_type -> breez.RegisterPaymentNotificationResponse
-	20, // 96: breez.PaymentNotifier.RemovePaymentNotification:output_type -> breez.RemovePaymentNotificationResponse
-	14, // 97: breez.Signer.SignUrl:output_type -> breez.SignUrlResponse
-	81, // 98: breez.Support.BreezStatus:output_type -> breez.BreezStatusReply
-	57, // [57:99] is the sub-list for method output_type
-	15, // [15:57] is the sub-list for method input_type
-	15, // [15:15] is the sub-list for extension type_name
-	15, // [15:15] is the sub-list for extension extendee
-	0,  // [0:15] is the sub-list for field type_name
+	9,  // 0: breez.CreateSwapResponse.parameters:type_name -> breez.SwapParameters
+	9,  // 1: breez.SwapParametersResponse.parameters:type_name -> breez.SwapParameters
+	23, // 2: breez.RatesReply.rates:type_name -> breez.Rate
+	28, // 3: breez.LSPInformation.opening_fee_params_menu:type_name -> breez.OpeningFeeParams
+	77, // 4: breez.LSPListReply.lsps:type_name -> breez.LSPListReply.LspsEntry
+	27, // 5: breez.LSPFullListReply.lsps:type_name -> breez.LSPInformation
+	0,  // 6: breez.JoinCTPSessionRequest.partyType:type_name -> breez.JoinCTPSessionRequest.PartyType
+	1,  // 7: breez.RegisterTransactionConfirmationRequest.notificationType:type_name -> breez.RegisterTransactionConfirmationRequest.NotificationType
+	64, // 8: breez.PushTxNotificationRequest.boltz_reverse_swap_lockup_tx_info:type_name -> breez.BoltzReverseSwapLockupTx
+	2,  // 9: breez.BreezStatusReply.status:type_name -> breez.BreezStatusReply.BreezStatus
+	78, // 10: breez.ChainApiServersReply.servers:type_name -> breez.ChainApiServersReply.ChainAPIServer
+	27, // 11: breez.LSPListReply.LspsEntry.value:type_name -> breez.LSPInformation
+	42, // 12: breez.Invoicer.RegisterDevice:input_type -> breez.RegisterRequest
+	44, // 13: breez.Invoicer.SendInvoice:input_type -> breez.PaymentRequest
+	50, // 14: breez.CardOrderer.Order:input_type -> breez.OrderRequest
+	42, // 15: breez.Pos.RegisterDevice:input_type -> breez.RegisterRequest
+	46, // 16: breez.Pos.UploadLogo:input_type -> breez.UploadFileRequest
+	48, // 17: breez.Information.Ping:input_type -> breez.PingRequest
+	22, // 18: breez.Information.Rates:input_type -> breez.RatesRequest
+	67, // 19: breez.Information.BreezAppVersions:input_type -> breez.BreezAppVersionsRequest
+	20, // 20: breez.Information.ReceiverInfo:input_type -> breez.ReceiverInfoRequest
+	73, // 21: breez.Information.ChainApiServers:input_type -> breez.ChainApiServersRequest
+	75, // 22: breez.Information.OrchestraConfig:input_type -> breez.OrchestraConfigRequest
+	25, // 23: breez.ChannelOpener.LSPList:input_type -> breez.LSPListRequest
+	26, // 24: breez.ChannelOpener.LSPFullList:input_type -> breez.LSPFullListRequest
+	31, // 25: breez.ChannelOpener.RegisterPayment:input_type -> breez.RegisterPaymentRequest
+	33, // 26: breez.ChannelOpener.CheckChannels:input_type -> breez.CheckChannelsRequest
+	36, // 27: breez.FundManager.UpdateChannelPolicy:input_type -> breez.UpdateChannelPolicyRequest
+	38, // 28: breez.FundManager.RemoveFund:input_type -> breez.RemoveFundRequest
+	40, // 29: breez.FundManager.RedeemRemovedFunds:input_type -> breez.RedeemRemovedFundsRequest
+	60, // 30: breez.FundManager.RegisterTransactionConfirmation:input_type -> breez.RegisterTransactionConfirmationRequest
+	69, // 31: breez.Swapper.GetReverseRoutingNode:input_type -> breez.GetReverseRoutingNodeRequest
+	3,  // 32: breez.TaprootSwapper.CreateSwap:input_type -> breez.CreateSwapRequest
+	5,  // 33: breez.TaprootSwapper.PaySwap:input_type -> breez.PaySwapRequest
+	7,  // 34: breez.TaprootSwapper.RefundSwap:input_type -> breez.RefundSwapRequest
+	10, // 35: breez.TaprootSwapper.SwapParameters:input_type -> breez.SwapParametersRequest
+	56, // 36: breez.CTP.JoinCTPSession:input_type -> breez.JoinCTPSessionRequest
+	58, // 37: breez.CTP.TerminateCTPSession:input_type -> breez.TerminateCTPSessionRequest
+	52, // 38: breez.NodeInfo.SetNodeInfo:input_type -> breez.SetNodeInfoRequest
+	54, // 39: breez.NodeInfo.GetNodeInfo:input_type -> breez.GetNodeInfoRequest
+	62, // 40: breez.SyncNotifier.RegisterPeriodicSync:input_type -> breez.RegisterPeriodicSyncRequest
+	65, // 41: breez.PushTxNotifier.RegisterTxNotification:input_type -> breez.PushTxNotificationRequest
+	14, // 42: breez.InactiveNotifier.InactiveNotify:input_type -> breez.InactiveNotifyRequest
+	16, // 43: breez.PaymentNotifier.RegisterPaymentNotification:input_type -> breez.RegisterPaymentNotificationRequest
+	18, // 44: breez.PaymentNotifier.RemovePaymentNotification:input_type -> breez.RemovePaymentNotificationRequest
+	12, // 45: breez.Signer.SignUrl:input_type -> breez.SignUrlRequest
+	71, // 46: breez.Support.BreezStatus:input_type -> breez.BreezStatusRequest
+	43, // 47: breez.Invoicer.RegisterDevice:output_type -> breez.RegisterReply
+	45, // 48: breez.Invoicer.SendInvoice:output_type -> breez.InvoiceReply
+	51, // 49: breez.CardOrderer.Order:output_type -> breez.OrderReply
+	43, // 50: breez.Pos.RegisterDevice:output_type -> breez.RegisterReply
+	47, // 51: breez.Pos.UploadLogo:output_type -> breez.UploadFileReply
+	49, // 52: breez.Information.Ping:output_type -> breez.PingReply
+	24, // 53: breez.Information.Rates:output_type -> breez.RatesReply
+	68, // 54: breez.Information.BreezAppVersions:output_type -> breez.BreezAppVersionsReply
+	21, // 55: breez.Information.ReceiverInfo:output_type -> breez.ReceiverInfoReply
+	74, // 56: breez.Information.ChainApiServers:output_type -> breez.ChainApiServersReply
+	76, // 57: breez.Information.OrchestraConfig:output_type -> breez.OrchestraConfigReply
+	29, // 58: breez.ChannelOpener.LSPList:output_type -> breez.LSPListReply
+	30, // 59: breez.ChannelOpener.LSPFullList:output_type -> breez.LSPFullListReply
+	32, // 60: breez.ChannelOpener.RegisterPayment:output_type -> breez.RegisterPaymentReply
+	34, // 61: breez.ChannelOpener.CheckChannels:output_type -> breez.CheckChannelsReply
+	37, // 62: breez.FundManager.UpdateChannelPolicy:output_type -> breez.UpdateChannelPolicyReply
+	39, // 63: breez.FundManager.RemoveFund:output_type -> breez.RemoveFundReply
+	41, // 64: breez.FundManager.RedeemRemovedFunds:output_type -> breez.RedeemRemovedFundsReply
+	61, // 65: breez.FundManager.RegisterTransactionConfirmation:output_type -> breez.RegisterTransactionConfirmationResponse
+	70, // 66: breez.Swapper.GetReverseRoutingNode:output_type -> breez.GetReverseRoutingNodeReply
+	4,  // 67: breez.TaprootSwapper.CreateSwap:output_type -> breez.CreateSwapResponse
+	6,  // 68: breez.TaprootSwapper.PaySwap:output_type -> breez.PaySwapResponse
+	8,  // 69: breez.TaprootSwapper.RefundSwap:output_type -> breez.RefundSwapResponse
+	11, // 70: breez.TaprootSwapper.SwapParameters:output_type -> breez.SwapParametersResponse
+	57, // 71: breez.CTP.JoinCTPSession:output_type -> breez.JoinCTPSessionResponse
+	59, // 72: breez.CTP.TerminateCTPSession:output_type -> breez.TerminateCTPSessionResponse
+	53, // 73: breez.NodeInfo.SetNodeInfo:output_type -> breez.SetNodeInfoResponse
+	55, // 74: breez.NodeInfo.GetNodeInfo:output_type -> breez.GetNodeInfoResponse
+	63, // 75: breez.SyncNotifier.RegisterPeriodicSync:output_type -> breez.RegisterPeriodicSyncResponse
+	66, // 76: breez.PushTxNotifier.RegisterTxNotification:output_type -> breez.PushTxNotificationResponse
+	15, // 77: breez.InactiveNotifier.InactiveNotify:output_type -> breez.InactiveNotifyResponse
+	17, // 78: breez.PaymentNotifier.RegisterPaymentNotification:output_type -> breez.RegisterPaymentNotificationResponse
+	19, // 79: breez.PaymentNotifier.RemovePaymentNotification:output_type -> breez.RemovePaymentNotificationResponse
+	13, // 80: breez.Signer.SignUrl:output_type -> breez.SignUrlResponse
+	72, // 81: breez.Support.BreezStatus:output_type -> breez.BreezStatusReply
+	47, // [47:82] is the sub-list for method output_type
+	12, // [12:47] is the sub-list for method input_type
+	12, // [12:12] is the sub-list for extension type_name
+	12, // [12:12] is the sub-list for extension extendee
+	0,  // [0:12] is the sub-list for field type_name
 }
 
 func init() { file_breez_proto_init() }
@@ -5109,7 +4426,7 @@ func file_breez_proto_init() {
 	if File_breez_proto != nil {
 		return
 	}
-	file_breez_proto_msgTypes[70].OneofWrappers = []any{
+	file_breez_proto_msgTypes[62].OneofWrappers = []any{
 		(*PushTxNotificationRequest_BoltzReverseSwapLockupTxInfo)(nil),
 	}
 	type x struct{}
@@ -5117,8 +4434,8 @@ func file_breez_proto_init() {
 		File: protoimpl.DescBuilder{
 			GoPackagePath: reflect.TypeOf(x{}).PkgPath(),
 			RawDescriptor: unsafe.Slice(unsafe.StringData(file_breez_proto_rawDesc), len(file_breez_proto_rawDesc)),
-			NumEnums:      4,
-			NumMessages:   86,
+			NumEnums:      3,
+			NumMessages:   76,
 			NumExtensions: 0,
 			NumServices:   16,
 		},

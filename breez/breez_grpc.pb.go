@@ -914,11 +914,8 @@ var ChannelOpener_ServiceDesc = grpc.ServiceDesc{
 
 const (
 	FundManager_UpdateChannelPolicy_FullMethodName             = "/breez.FundManager/UpdateChannelPolicy"
-	FundManager_AddFundInit_FullMethodName                     = "/breez.FundManager/AddFundInit"
-	FundManager_AddFundStatus_FullMethodName                   = "/breez.FundManager/AddFundStatus"
 	FundManager_RemoveFund_FullMethodName                      = "/breez.FundManager/RemoveFund"
 	FundManager_RedeemRemovedFunds_FullMethodName              = "/breez.FundManager/RedeemRemovedFunds"
-	FundManager_GetSwapPayment_FullMethodName                  = "/breez.FundManager/GetSwapPayment"
 	FundManager_RegisterTransactionConfirmation_FullMethodName = "/breez.FundManager/RegisterTransactionConfirmation"
 )
 
@@ -927,11 +924,8 @@ const (
 // For semantics around ctx use and closing/ending streaming RPCs, please refer to https://pkg.go.dev/google.golang.org/grpc/?tab=doc#ClientConn.NewStream.
 type FundManagerClient interface {
 	UpdateChannelPolicy(ctx context.Context, in *UpdateChannelPolicyRequest, opts ...grpc.CallOption) (*UpdateChannelPolicyReply, error)
-	AddFundInit(ctx context.Context, in *AddFundInitRequest, opts ...grpc.CallOption) (*AddFundInitReply, error)
-	AddFundStatus(ctx context.Context, in *AddFundStatusRequest, opts ...grpc.CallOption) (*AddFundStatusReply, error)
 	RemoveFund(ctx context.Context, in *RemoveFundRequest, opts ...grpc.CallOption) (*RemoveFundReply, error)
 	RedeemRemovedFunds(ctx context.Context, in *RedeemRemovedFundsRequest, opts ...grpc.CallOption) (*RedeemRemovedFundsReply, error)
-	GetSwapPayment(ctx context.Context, in *GetSwapPaymentRequest, opts ...grpc.CallOption) (*GetSwapPaymentReply, error)
 	RegisterTransactionConfirmation(ctx context.Context, in *RegisterTransactionConfirmationRequest, opts ...grpc.CallOption) (*RegisterTransactionConfirmationResponse, error)
 }
 
@@ -947,26 +941,6 @@ func (c *fundManagerClient) UpdateChannelPolicy(ctx context.Context, in *UpdateC
 	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
 	out := new(UpdateChannelPolicyReply)
 	err := c.cc.Invoke(ctx, FundManager_UpdateChannelPolicy_FullMethodName, in, out, cOpts...)
-	if err != nil {
-		return nil, err
-	}
-	return out, nil
-}
-
-func (c *fundManagerClient) AddFundInit(ctx context.Context, in *AddFundInitRequest, opts ...grpc.CallOption) (*AddFundInitReply, error) {
-	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
-	out := new(AddFundInitReply)
-	err := c.cc.Invoke(ctx, FundManager_AddFundInit_FullMethodName, in, out, cOpts...)
-	if err != nil {
-		return nil, err
-	}
-	return out, nil
-}
-
-func (c *fundManagerClient) AddFundStatus(ctx context.Context, in *AddFundStatusRequest, opts ...grpc.CallOption) (*AddFundStatusReply, error) {
-	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
-	out := new(AddFundStatusReply)
-	err := c.cc.Invoke(ctx, FundManager_AddFundStatus_FullMethodName, in, out, cOpts...)
 	if err != nil {
 		return nil, err
 	}
@@ -993,16 +967,6 @@ func (c *fundManagerClient) RedeemRemovedFunds(ctx context.Context, in *RedeemRe
 	return out, nil
 }
 
-func (c *fundManagerClient) GetSwapPayment(ctx context.Context, in *GetSwapPaymentRequest, opts ...grpc.CallOption) (*GetSwapPaymentReply, error) {
-	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
-	out := new(GetSwapPaymentReply)
-	err := c.cc.Invoke(ctx, FundManager_GetSwapPayment_FullMethodName, in, out, cOpts...)
-	if err != nil {
-		return nil, err
-	}
-	return out, nil
-}
-
 func (c *fundManagerClient) RegisterTransactionConfirmation(ctx context.Context, in *RegisterTransactionConfirmationRequest, opts ...grpc.CallOption) (*RegisterTransactionConfirmationResponse, error) {
 	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
 	out := new(RegisterTransactionConfirmationResponse)
@@ -1018,11 +982,8 @@ func (c *fundManagerClient) RegisterTransactionConfirmation(ctx context.Context,
 // for forward compatibility.
 type FundManagerServer interface {
 	UpdateChannelPolicy(context.Context, *UpdateChannelPolicyRequest) (*UpdateChannelPolicyReply, error)
-	AddFundInit(context.Context, *AddFundInitRequest) (*AddFundInitReply, error)
-	AddFundStatus(context.Context, *AddFundStatusRequest) (*AddFundStatusReply, error)
 	RemoveFund(context.Context, *RemoveFundRequest) (*RemoveFundReply, error)
 	RedeemRemovedFunds(context.Context, *RedeemRemovedFundsRequest) (*RedeemRemovedFundsReply, error)
-	GetSwapPayment(context.Context, *GetSwapPaymentRequest) (*GetSwapPaymentReply, error)
 	RegisterTransactionConfirmation(context.Context, *RegisterTransactionConfirmationRequest) (*RegisterTransactionConfirmationResponse, error)
 	mustEmbedUnimplementedFundManagerServer()
 }
@@ -1037,20 +998,11 @@ type UnimplementedFundManagerServer struct{}
 func (UnimplementedFundManagerServer) UpdateChannelPolicy(context.Context, *UpdateChannelPolicyRequest) (*UpdateChannelPolicyReply, error) {
 	return nil, status.Error(codes.Unimplemented, "method UpdateChannelPolicy not implemented")
 }
-func (UnimplementedFundManagerServer) AddFundInit(context.Context, *AddFundInitRequest) (*AddFundInitReply, error) {
-	return nil, status.Error(codes.Unimplemented, "method AddFundInit not implemented")
-}
-func (UnimplementedFundManagerServer) AddFundStatus(context.Context, *AddFundStatusRequest) (*AddFundStatusReply, error) {
-	return nil, status.Error(codes.Unimplemented, "method AddFundStatus not implemented")
-}
 func (UnimplementedFundManagerServer) RemoveFund(context.Context, *RemoveFundRequest) (*RemoveFundReply, error) {
 	return nil, status.Error(codes.Unimplemented, "method RemoveFund not implemented")
 }
 func (UnimplementedFundManagerServer) RedeemRemovedFunds(context.Context, *RedeemRemovedFundsRequest) (*RedeemRemovedFundsReply, error) {
 	return nil, status.Error(codes.Unimplemented, "method RedeemRemovedFunds not implemented")
-}
-func (UnimplementedFundManagerServer) GetSwapPayment(context.Context, *GetSwapPaymentRequest) (*GetSwapPaymentReply, error) {
-	return nil, status.Error(codes.Unimplemented, "method GetSwapPayment not implemented")
 }
 func (UnimplementedFundManagerServer) RegisterTransactionConfirmation(context.Context, *RegisterTransactionConfirmationRequest) (*RegisterTransactionConfirmationResponse, error) {
 	return nil, status.Error(codes.Unimplemented, "method RegisterTransactionConfirmation not implemented")
@@ -1094,42 +1046,6 @@ func _FundManager_UpdateChannelPolicy_Handler(srv interface{}, ctx context.Conte
 	return interceptor(ctx, in, info, handler)
 }
 
-func _FundManager_AddFundInit_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
-	in := new(AddFundInitRequest)
-	if err := dec(in); err != nil {
-		return nil, err
-	}
-	if interceptor == nil {
-		return srv.(FundManagerServer).AddFundInit(ctx, in)
-	}
-	info := &grpc.UnaryServerInfo{
-		Server:     srv,
-		FullMethod: FundManager_AddFundInit_FullMethodName,
-	}
-	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
-		return srv.(FundManagerServer).AddFundInit(ctx, req.(*AddFundInitRequest))
-	}
-	return interceptor(ctx, in, info, handler)
-}
-
-func _FundManager_AddFundStatus_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
-	in := new(AddFundStatusRequest)
-	if err := dec(in); err != nil {
-		return nil, err
-	}
-	if interceptor == nil {
-		return srv.(FundManagerServer).AddFundStatus(ctx, in)
-	}
-	info := &grpc.UnaryServerInfo{
-		Server:     srv,
-		FullMethod: FundManager_AddFundStatus_FullMethodName,
-	}
-	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
-		return srv.(FundManagerServer).AddFundStatus(ctx, req.(*AddFundStatusRequest))
-	}
-	return interceptor(ctx, in, info, handler)
-}
-
 func _FundManager_RemoveFund_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
 	in := new(RemoveFundRequest)
 	if err := dec(in); err != nil {
@@ -1166,24 +1082,6 @@ func _FundManager_RedeemRemovedFunds_Handler(srv interface{}, ctx context.Contex
 	return interceptor(ctx, in, info, handler)
 }
 
-func _FundManager_GetSwapPayment_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
-	in := new(GetSwapPaymentRequest)
-	if err := dec(in); err != nil {
-		return nil, err
-	}
-	if interceptor == nil {
-		return srv.(FundManagerServer).GetSwapPayment(ctx, in)
-	}
-	info := &grpc.UnaryServerInfo{
-		Server:     srv,
-		FullMethod: FundManager_GetSwapPayment_FullMethodName,
-	}
-	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
-		return srv.(FundManagerServer).GetSwapPayment(ctx, req.(*GetSwapPaymentRequest))
-	}
-	return interceptor(ctx, in, info, handler)
-}
-
 func _FundManager_RegisterTransactionConfirmation_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
 	in := new(RegisterTransactionConfirmationRequest)
 	if err := dec(in); err != nil {
@@ -1214,24 +1112,12 @@ var FundManager_ServiceDesc = grpc.ServiceDesc{
 			Handler:    _FundManager_UpdateChannelPolicy_Handler,
 		},
 		{
-			MethodName: "AddFundInit",
-			Handler:    _FundManager_AddFundInit_Handler,
-		},
-		{
-			MethodName: "AddFundStatus",
-			Handler:    _FundManager_AddFundStatus_Handler,
-		},
-		{
 			MethodName: "RemoveFund",
 			Handler:    _FundManager_RemoveFund_Handler,
 		},
 		{
 			MethodName: "RedeemRemovedFunds",
 			Handler:    _FundManager_RedeemRemovedFunds_Handler,
-		},
-		{
-			MethodName: "GetSwapPayment",
-			Handler:    _FundManager_GetSwapPayment_Handler,
 		},
 		{
 			MethodName: "RegisterTransactionConfirmation",
@@ -1243,10 +1129,6 @@ var FundManager_ServiceDesc = grpc.ServiceDesc{
 }
 
 const (
-	Swapper_AddFundInit_FullMethodName           = "/breez.Swapper/AddFundInit"
-	Swapper_AddFundStatus_FullMethodName         = "/breez.Swapper/AddFundStatus"
-	Swapper_GetSwapPayment_FullMethodName        = "/breez.Swapper/GetSwapPayment"
-	Swapper_RedeemSwapPayment_FullMethodName     = "/breez.Swapper/RedeemSwapPayment"
 	Swapper_GetReverseRoutingNode_FullMethodName = "/breez.Swapper/GetReverseRoutingNode"
 )
 
@@ -1254,10 +1136,6 @@ const (
 //
 // For semantics around ctx use and closing/ending streaming RPCs, please refer to https://pkg.go.dev/google.golang.org/grpc/?tab=doc#ClientConn.NewStream.
 type SwapperClient interface {
-	AddFundInit(ctx context.Context, in *AddFundInitRequest, opts ...grpc.CallOption) (*AddFundInitReply, error)
-	AddFundStatus(ctx context.Context, in *AddFundStatusRequest, opts ...grpc.CallOption) (*AddFundStatusReply, error)
-	GetSwapPayment(ctx context.Context, in *GetSwapPaymentRequest, opts ...grpc.CallOption) (*GetSwapPaymentReply, error)
-	RedeemSwapPayment(ctx context.Context, in *RedeemSwapPaymentRequest, opts ...grpc.CallOption) (*RedeemSwapPaymentReply, error)
 	GetReverseRoutingNode(ctx context.Context, in *GetReverseRoutingNodeRequest, opts ...grpc.CallOption) (*GetReverseRoutingNodeReply, error)
 }
 
@@ -1267,46 +1145,6 @@ type swapperClient struct {
 
 func NewSwapperClient(cc grpc.ClientConnInterface) SwapperClient {
 	return &swapperClient{cc}
-}
-
-func (c *swapperClient) AddFundInit(ctx context.Context, in *AddFundInitRequest, opts ...grpc.CallOption) (*AddFundInitReply, error) {
-	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
-	out := new(AddFundInitReply)
-	err := c.cc.Invoke(ctx, Swapper_AddFundInit_FullMethodName, in, out, cOpts...)
-	if err != nil {
-		return nil, err
-	}
-	return out, nil
-}
-
-func (c *swapperClient) AddFundStatus(ctx context.Context, in *AddFundStatusRequest, opts ...grpc.CallOption) (*AddFundStatusReply, error) {
-	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
-	out := new(AddFundStatusReply)
-	err := c.cc.Invoke(ctx, Swapper_AddFundStatus_FullMethodName, in, out, cOpts...)
-	if err != nil {
-		return nil, err
-	}
-	return out, nil
-}
-
-func (c *swapperClient) GetSwapPayment(ctx context.Context, in *GetSwapPaymentRequest, opts ...grpc.CallOption) (*GetSwapPaymentReply, error) {
-	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
-	out := new(GetSwapPaymentReply)
-	err := c.cc.Invoke(ctx, Swapper_GetSwapPayment_FullMethodName, in, out, cOpts...)
-	if err != nil {
-		return nil, err
-	}
-	return out, nil
-}
-
-func (c *swapperClient) RedeemSwapPayment(ctx context.Context, in *RedeemSwapPaymentRequest, opts ...grpc.CallOption) (*RedeemSwapPaymentReply, error) {
-	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
-	out := new(RedeemSwapPaymentReply)
-	err := c.cc.Invoke(ctx, Swapper_RedeemSwapPayment_FullMethodName, in, out, cOpts...)
-	if err != nil {
-		return nil, err
-	}
-	return out, nil
 }
 
 func (c *swapperClient) GetReverseRoutingNode(ctx context.Context, in *GetReverseRoutingNodeRequest, opts ...grpc.CallOption) (*GetReverseRoutingNodeReply, error) {
@@ -1323,10 +1161,6 @@ func (c *swapperClient) GetReverseRoutingNode(ctx context.Context, in *GetRevers
 // All implementations must embed UnimplementedSwapperServer
 // for forward compatibility.
 type SwapperServer interface {
-	AddFundInit(context.Context, *AddFundInitRequest) (*AddFundInitReply, error)
-	AddFundStatus(context.Context, *AddFundStatusRequest) (*AddFundStatusReply, error)
-	GetSwapPayment(context.Context, *GetSwapPaymentRequest) (*GetSwapPaymentReply, error)
-	RedeemSwapPayment(context.Context, *RedeemSwapPaymentRequest) (*RedeemSwapPaymentReply, error)
 	GetReverseRoutingNode(context.Context, *GetReverseRoutingNodeRequest) (*GetReverseRoutingNodeReply, error)
 	mustEmbedUnimplementedSwapperServer()
 }
@@ -1338,18 +1172,6 @@ type SwapperServer interface {
 // pointer dereference when methods are called.
 type UnimplementedSwapperServer struct{}
 
-func (UnimplementedSwapperServer) AddFundInit(context.Context, *AddFundInitRequest) (*AddFundInitReply, error) {
-	return nil, status.Error(codes.Unimplemented, "method AddFundInit not implemented")
-}
-func (UnimplementedSwapperServer) AddFundStatus(context.Context, *AddFundStatusRequest) (*AddFundStatusReply, error) {
-	return nil, status.Error(codes.Unimplemented, "method AddFundStatus not implemented")
-}
-func (UnimplementedSwapperServer) GetSwapPayment(context.Context, *GetSwapPaymentRequest) (*GetSwapPaymentReply, error) {
-	return nil, status.Error(codes.Unimplemented, "method GetSwapPayment not implemented")
-}
-func (UnimplementedSwapperServer) RedeemSwapPayment(context.Context, *RedeemSwapPaymentRequest) (*RedeemSwapPaymentReply, error) {
-	return nil, status.Error(codes.Unimplemented, "method RedeemSwapPayment not implemented")
-}
 func (UnimplementedSwapperServer) GetReverseRoutingNode(context.Context, *GetReverseRoutingNodeRequest) (*GetReverseRoutingNodeReply, error) {
 	return nil, status.Error(codes.Unimplemented, "method GetReverseRoutingNode not implemented")
 }
@@ -1372,78 +1194,6 @@ func RegisterSwapperServer(s grpc.ServiceRegistrar, srv SwapperServer) {
 		t.testEmbeddedByValue()
 	}
 	s.RegisterService(&Swapper_ServiceDesc, srv)
-}
-
-func _Swapper_AddFundInit_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
-	in := new(AddFundInitRequest)
-	if err := dec(in); err != nil {
-		return nil, err
-	}
-	if interceptor == nil {
-		return srv.(SwapperServer).AddFundInit(ctx, in)
-	}
-	info := &grpc.UnaryServerInfo{
-		Server:     srv,
-		FullMethod: Swapper_AddFundInit_FullMethodName,
-	}
-	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
-		return srv.(SwapperServer).AddFundInit(ctx, req.(*AddFundInitRequest))
-	}
-	return interceptor(ctx, in, info, handler)
-}
-
-func _Swapper_AddFundStatus_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
-	in := new(AddFundStatusRequest)
-	if err := dec(in); err != nil {
-		return nil, err
-	}
-	if interceptor == nil {
-		return srv.(SwapperServer).AddFundStatus(ctx, in)
-	}
-	info := &grpc.UnaryServerInfo{
-		Server:     srv,
-		FullMethod: Swapper_AddFundStatus_FullMethodName,
-	}
-	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
-		return srv.(SwapperServer).AddFundStatus(ctx, req.(*AddFundStatusRequest))
-	}
-	return interceptor(ctx, in, info, handler)
-}
-
-func _Swapper_GetSwapPayment_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
-	in := new(GetSwapPaymentRequest)
-	if err := dec(in); err != nil {
-		return nil, err
-	}
-	if interceptor == nil {
-		return srv.(SwapperServer).GetSwapPayment(ctx, in)
-	}
-	info := &grpc.UnaryServerInfo{
-		Server:     srv,
-		FullMethod: Swapper_GetSwapPayment_FullMethodName,
-	}
-	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
-		return srv.(SwapperServer).GetSwapPayment(ctx, req.(*GetSwapPaymentRequest))
-	}
-	return interceptor(ctx, in, info, handler)
-}
-
-func _Swapper_RedeemSwapPayment_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
-	in := new(RedeemSwapPaymentRequest)
-	if err := dec(in); err != nil {
-		return nil, err
-	}
-	if interceptor == nil {
-		return srv.(SwapperServer).RedeemSwapPayment(ctx, in)
-	}
-	info := &grpc.UnaryServerInfo{
-		Server:     srv,
-		FullMethod: Swapper_RedeemSwapPayment_FullMethodName,
-	}
-	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
-		return srv.(SwapperServer).RedeemSwapPayment(ctx, req.(*RedeemSwapPaymentRequest))
-	}
-	return interceptor(ctx, in, info, handler)
 }
 
 func _Swapper_GetReverseRoutingNode_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
@@ -1471,22 +1221,6 @@ var Swapper_ServiceDesc = grpc.ServiceDesc{
 	ServiceName: "breez.Swapper",
 	HandlerType: (*SwapperServer)(nil),
 	Methods: []grpc.MethodDesc{
-		{
-			MethodName: "AddFundInit",
-			Handler:    _Swapper_AddFundInit_Handler,
-		},
-		{
-			MethodName: "AddFundStatus",
-			Handler:    _Swapper_AddFundStatus_Handler,
-		},
-		{
-			MethodName: "GetSwapPayment",
-			Handler:    _Swapper_GetSwapPayment_Handler,
-		},
-		{
-			MethodName: "RedeemSwapPayment",
-			Handler:    _Swapper_RedeemSwapPayment_Handler,
-		},
 		{
 			MethodName: "GetReverseRoutingNode",
 			Handler:    _Swapper_GetReverseRoutingNode_Handler,

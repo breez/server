@@ -11,7 +11,7 @@ import (
 
 	"github.com/breez/server/breez"
 	"github.com/btcsuite/btcd/btcec/v2"
-	"github.com/btcsuite/btcd/chaincfg/chainhash"
+	"github.com/btcsuite/btcd/chainhash/v2"
 	"github.com/lightningnetwork/lnd/lnwire"
 )
 

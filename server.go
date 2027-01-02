@@ -33,14 +33,11 @@ import (
 	"github.com/breez/server/sparkroster"
 	"github.com/breez/server/support"
 	"github.com/breez/server/swapd"
-	"github.com/breez/server/swapper"
-	"github.com/btcsuite/btcd/chaincfg"
+	"github.com/btcsuite/btcd/chaincfg/v2"
 	grpc_middleware "github.com/grpc-ecosystem/go-grpc-middleware"
 	grpc_recovery "github.com/grpc-ecosystem/go-grpc-middleware/recovery"
 	"github.com/lightningnetwork/lnd/lnrpc"
 	"github.com/lightningnetwork/lnd/lnrpc/chainrpc"
-	"github.com/lightningnetwork/lnd/lnrpc/routerrpc"
-	"github.com/lightningnetwork/lnd/lnrpc/submarineswaprpc"
 	"github.com/lightningnetwork/lnd/lnrpc/walletrpc"
 	"github.com/rs/cors"
 
@@ -60,14 +57,10 @@ const (
 	liquidAPIPrefix      = "/liquid/api"
 )
 
-var client, ssClient lnrpc.LightningClient
-var subswapClient submarineswaprpc.SubmarineSwapperClient
-var walletKitClient, ssWalletKitClient walletrpc.WalletKitClient
+var client lnrpc.LightningClient
+var walletKitClient walletrpc.WalletKitClient
 var chainNotifierClient chainrpc.ChainNotifierClient
-var ssRouterClient routerrpc.RouterClient
 var network *chaincfg.Params
-
-var swapperServer *swapper.Server
 
 // server is used to implement breez.InvoicerServer and breez.PosServer
 type server struct {
@@ -76,6 +69,7 @@ type server struct {
 	breez.UnimplementedInformationServer
 	breez.UnimplementedCardOrdererServer
 	breez.UnimplementedFundManagerServer
+	breez.UnimplementedSwapperServer
 	breez.UnimplementedCTPServer
 	breez.UnimplementedSyncNotifierServer
 	breez.UnimplementedPushTxNotifierServer
@@ -164,16 +158,13 @@ func (s *server) UploadLogo(ctx context.Context, in *breez.UploadFileRequest) (*
 	return &breez.UploadFileReply{Url: objAttrs.MediaLink}, nil
 }
 
-func (s *server) AddFundInit(ctx context.Context, in *breez.AddFundInitRequest) (*breez.AddFundInitReply, error) {
-	return swapperServer.AddFundInitLegacy(ctx, in)
-}
-
-func (s *server) AddFundStatus(ctx context.Context, in *breez.AddFundStatusRequest) (*breez.AddFundStatusReply, error) {
-	return swapperServer.AddFundStatus(ctx, in)
-}
-
-func (s *server) GetSwapPayment(ctx context.Context, in *breez.GetSwapPaymentRequest) (*breez.GetSwapPaymentReply, error) {
-	return swapperServer.GetSwapPaymentLegacy(ctx, in)
+func (s *server) GetReverseRoutingNode(ctx context.Context, in *breez.GetReverseRoutingNodeRequest) (*breez.GetReverseRoutingNodeReply, error) {
+	nodeID, err := hex.DecodeString(os.Getenv("REVERSE_SWAP_ROUTING_NODE"))
+	if err != nil {
+		log.Printf("GetReverseRoutingNode error in hex.DecodeString(%v): %v", os.Getenv("REVERSE_SWAP_ROUTING_NODE"), err)
+		return nil, err
+	}
+	return &breez.GetReverseRoutingNodeReply{NodeId: nodeID}, nil
 }
 
 // RegisterDevice implements breez.InvoicerServer
@@ -362,31 +353,10 @@ func main() {
 	walletKitClient = walletrpc.NewWalletKitClient(conn)
 	chainNotifierClient = chainrpc.NewChainNotifierClient(conn)
 
-	ssCp := x509.NewCertPool()
-	if !ssCp.AppendCertsFromPEM([]byte(strings.Replace(os.Getenv("SUBSWAPPER_LND_CERT"), "\\n", "\n", -1))) {
-		log.Fatalf("credentials: failed to append certificates")
-	}
-	ssCreds := credentials.NewClientTLSFromCert(ssCp, "")
-	// Address of an LND instance
-	subswapConn, err := grpc.Dial(os.Getenv("SUBSWAPPER_LND_ADDRESS"), grpc.WithTransportCredentials(ssCreds), grpc.WithDefaultCallOptions(grpc.MaxCallRecvMsgSize(128*1024*1024)))
-	if err != nil {
-		log.Fatalf("Failed to connect to LND gRPC: %v", err)
-	}
-	defer subswapConn.Close()
-	ssClient = lnrpc.NewLightningClient(subswapConn)
-	subswapClient = submarineswaprpc.NewSubmarineSwapperClient(subswapConn)
-	ssWalletKitClient = walletrpc.NewWalletKitClient(subswapConn)
-	ssRouterClient = routerrpc.NewRouterClient(subswapConn)
-
 	ctx := metadata.AppendToOutgoingContext(context.Background(), "macaroon", os.Getenv("LND_MACAROON_HEX"))
 	go subscribeTransactions(ctx, client)
 	go handlePastTransactions(ctx, client)
 	go subscribeChannelAcceptor(ctx, client, os.Getenv("LND_CHANNEL_ACCEPTOR"))
-
-	ssCtx := metadata.AppendToOutgoingContext(context.Background(), "macaroon", os.Getenv("SUBSWAPPER_LND_MACAROON_HEX"))
-	go subscribeTransactions(ssCtx, ssClient)
-	go handlePastTransactions(ssCtx, ssClient)
-	go subscribeChannelAcceptor(ssCtx, ssClient, os.Getenv("SUBSWAPPER_LND_CHANNEL_ACCEPTOR"))
 
 	startFeeEstimates()
 
@@ -401,12 +371,6 @@ func main() {
 		log.Fatalf("pgConnect error: %v", err)
 	}
 	go registerPastBoltzReverseSwapTxNotifications()
-	ctx, cancel := context.WithCancel(context.Background())
-	defer cancel()
-	redeemer := swapper.NewRedeemer(ssClient, ssRouterClient, subswapClient,
-		updateSubswapTxid, updateSubswapPreimage, getInProgressRedeems,
-		setSubswapConfirmed)
-	redeemer.Start(ctx)
 
 	lsp.InitLSP()
 
@@ -440,25 +404,15 @@ func main() {
 			ratelimit.UnaryRateLimiter(redisPool, "rate-limit", "/breez.Information/OrchestraConfig", 100000, 10000000, 86400),
 			ratelimit.PerIPUnaryRateLimiter(redisPool, proxyAddress, "rate-limit", "/breez.FundManager/UpdateChannelPolicy", 1000, 100000, 86400),
 			ratelimit.UnaryRateLimiter(redisPool, "rate-limit", "/breez.FundManager/UpdateChannelPolicy", 100000, 1000000, 86400),
-			ratelimit.PerIPUnaryRateLimiter(redisPool, proxyAddress, "rate-limit", "/breez.FundManager/AddFundInit", 20, 200, 86400),
-			ratelimit.UnaryRateLimiter(redisPool, "rate-limit", "/breez.FundManager/AddFundInit", 1000, 100000, 86400),
-			ratelimit.PerIPUnaryRateLimiter(redisPool, proxyAddress, "rate-limit", "/breez.FundManager/AddFundStatus", 100, 1000, 86400),
-			ratelimit.UnaryRateLimiter(redisPool, "rate-limit", "/breez.FundManager/AddFundStatus", 1000, 10000, 86400),
+
 			ratelimit.PerIPUnaryRateLimiter(redisPool, proxyAddress, "rate-limit", "/breez.FundManager/RemoveFund", 3, 10, 86400),
 			ratelimit.UnaryRateLimiter(redisPool, "rate-limit", "/breez.FundManager/RemoveFund", 100, 10000, 86400),
 			ratelimit.PerIPUnaryRateLimiter(redisPool, proxyAddress, "rate-limit", "/breez.FundManager/RedeemRemovedFunds", 10, 100, 86400),
 			ratelimit.UnaryRateLimiter(redisPool, "rate-limit", "/breez.FundManager/RedeemRemovedFunds", 100, 10000, 86400),
-			ratelimit.PerIPUnaryRateLimiter(redisPool, proxyAddress, "rate-limit", "/breez.FundManager/GetSwapPayment", 100, 1000, 86400),
-			ratelimit.UnaryRateLimiter(redisPool, "rate-limit", "/breez.FundManager/GetSwapPayment", 1000, 10000, 86400),
+
 			ratelimit.PerIPUnaryRateLimiter(redisPool, proxyAddress, "rate-limit", "/breez.FundManager/RegisterTransactionConfirmation", 10, 100, 86400),
 			ratelimit.UnaryRateLimiter(redisPool, "rate-limit", "/breez.FundManager/RegisterTransactionConfirmation", 100, 10000, 86400),
 
-			ratelimit.PerIPUnaryRateLimiter(redisPool, proxyAddress, "rate-limit", "/breez.Swapper/AddFundInit", 20, 200, 86400),
-			ratelimit.UnaryRateLimiter(redisPool, "rate-limit", "/breez.Swapper/AddFundInit", 1000, 100000, 86400),
-			ratelimit.PerIPUnaryRateLimiter(redisPool, proxyAddress, "rate-limit", "/breez.Swapper/AddFundStatus", 100, 1000, 86400),
-			ratelimit.UnaryRateLimiter(redisPool, "rate-limit", "/breez.Swapper/AddFundStatus", 1000, 10000, 86400),
-			ratelimit.PerIPUnaryRateLimiter(redisPool, proxyAddress, "rate-limit", "/breez.Swapper/GetSwapPayment", 100, 1000, 86400),
-			ratelimit.UnaryRateLimiter(redisPool, "rate-limit", "/breez.Swapper/GetSwapPayment", 1000, 10000, 86400),
 			ratelimit.PerIPUnaryRateLimiter(redisPool, proxyAddress, "rate-limit", "/breez.Swapper/GetReverseRoutingNode", 10000, 100000, 7200),
 			ratelimit.UnaryRateLimiter(redisPool, "rate-limit", "/breez.Swapper/GetReverseRoutingNode", 10000, 100000, 7200),
 
@@ -501,10 +455,6 @@ func main() {
 	supportServer := support.NewServer(breezStatus, lspFullList)
 	breez.RegisterSupportServer(s, supportServer)
 
-	swapperServer = swapper.NewServer(network, redisPool, client, ssClient, subswapClient, redeemer, ssWalletKitClient, ssRouterClient,
-		insertSubswapPayment, updateSubswapPreimage, hasFilteredAddress)
-	breez.RegisterSwapperServer(s, swapperServer)
-
 	lspServer := &lsp.Server{
 		DBLSPList:     lspList,
 		DBLSPFullList: lspFullList,
@@ -537,6 +487,7 @@ func main() {
 	breez.RegisterInformationServer(s, informationServer)
 	breez.RegisterCardOrdererServer(s, &server{})
 	breez.RegisterFundManagerServer(s, &server{})
+	breez.RegisterSwapperServer(s, &server{})
 	breez.RegisterCTPServer(s, &server{})
 	breez.RegisterSyncNotifierServer(s, &server{})
 	breez.RegisterPushTxNotifierServer(s, &server{})

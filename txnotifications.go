@@ -1,17 +1,19 @@
 package main
 
 import (
+	"bytes"
 	"context"
 	"encoding/hex"
+	"encoding/json"
 	"errors"
 	"fmt"
 	"log"
+	"net/http"
 	"os"
 
-	"github.com/breez/boltz"
 	"github.com/breez/server/breez"
-	"github.com/btcsuite/btcd/btcutil"
-	"github.com/btcsuite/btcd/chaincfg/chainhash"
+	"github.com/btcsuite/btcd/btcutil/v2"
+	"github.com/btcsuite/btcd/chainhash/v2"
 	"github.com/google/uuid"
 	"github.com/lightningnetwork/lnd/lnrpc"
 	"github.com/lightningnetwork/lnd/lnrpc/chainrpc"
@@ -157,9 +159,9 @@ func registerTxNotification(u *uuid.UUID, in *breez.PushTxNotificationRequest) (
 			break
 		}
 		if txType == TypeBoltzReverseSwapLockup {
-			_, _, tx, _, err := boltz.GetTransaction(boltzReverseSwapInfo.ID, "", 0)
+			tx, err := getBoltzReverseSwapTx(boltzReverseSwapInfo.ID)
 			if err != nil {
-				log.Printf("boltz.GetTransaction(%v): %v", boltzReverseSwapInfo.ID, err)
+				log.Printf("getBoltzReverseSwapTx(%v): %v", boltzReverseSwapInfo.ID, err)
 				return
 			}
 			if hex.EncodeToString(confDetails.RawTx) != tx {
@@ -191,4 +193,47 @@ func sendTxNotification(in *breez.PushTxNotificationRequest, confRequest *chainr
 	err := notifyAlertMessage(in.Title, in.Body, data, in.DeviceId)
 
 	return err
+}
+
+func getBoltzReverseSwapTx(id string) (string, error) {
+	baseURL := "https://api.boltz.exchange"
+	if os.Getenv("NETWORK") == "testnet" {
+		baseURL = "https://testnet.boltz.exchange/api"
+	}
+	buffer := new(bytes.Buffer)
+	if err := json.NewEncoder(buffer).Encode(struct {
+		ID string `json:"id"`
+	}{ID: id}); err != nil {
+		return "", fmt.Errorf("json encode %v: %w", id, err)
+	}
+	resp, err := http.Post(baseURL+"/swapstatus", "application/json", buffer)
+	if err != nil {
+		return "", fmt.Errorf("swapstatus post %v: %w", baseURL+"/swapstatus", err)
+	}
+	defer resp.Body.Close()
+
+	if resp.StatusCode != http.StatusOK {
+		e := struct {
+			Error string `json:"error"`
+		}{}
+		if err := json.NewDecoder(resp.Body).Decode(&e); err != nil {
+			return "", fmt.Errorf("json decode (status: %v): %w", resp.Status, err)
+		}
+		return "", fmt.Errorf("swapstatus result (status: %v) %s", resp.Status, e.Error)
+	}
+
+	var ts struct {
+		Status      string `json:"status"`
+		Transaction struct {
+			ID  string `json:"id"`
+			Hex string `json:"hex"`
+		} `json:"transaction"`
+	}
+	if err := json.NewDecoder(resp.Body).Decode(&ts); err != nil {
+		return "", fmt.Errorf("json decode (status ok): %w", err)
+	}
+	if ts.Status != "transaction.mempool" && ts.Status != "transaction.confirmed" {
+		return "", errors.New("transaction not in mempool or settled/canceled")
+	}
+	return ts.Transaction.Hex, nil
 }

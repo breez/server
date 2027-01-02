@@ -8,8 +8,7 @@ import (
 	"os"
 
 	"github.com/breez/server/breez"
-	"github.com/breez/server/swapper"
-	"github.com/btcsuite/btcd/chaincfg/chainhash"
+	"github.com/btcsuite/btcd/chainhash/v2"
 	"github.com/google/uuid"
 	"github.com/jackc/pgtype"
 	"github.com/jackc/pgx/v5"
@@ -46,124 +45,6 @@ func pgConnect() error {
 		return fmt.Errorf("pgxPool.Ping: %w", err)
 	}
 	return nil
-}
-
-func insertSubswapPayment(paymentHash, paymentRequest string, lockheight, confirmationheight int32, utxos []string) error {
-	commandTag, err := pgxPool.Exec(context.Background(),
-		`INSERT INTO swap_payments
-          (payment_hash, payment_request, lock_height, confirmation_height, utxos, redeem_confirmed)
-          VALUES ($1, $2, $3, $4, $5, false)
-          ON CONFLICT DO NOTHING`,
-		paymentHash,
-		paymentRequest,
-		lockheight,
-		confirmationheight,
-		utxos,
-	)
-	if err != nil {
-		log.Printf("pgxPool.Exec('INSERT INTO swap_payments(%v, %v): %v",
-			paymentHash, paymentRequest, err)
-		return fmt.Errorf("pgxPool.Exec(): %w", err)
-	}
-	log.Printf("pgxPool.Exec('INSERT INTO swap_payments(%v, %v)'; RowsAffected(): %v'",
-		paymentHash, paymentRequest, commandTag.RowsAffected())
-	return nil
-}
-
-func getInProgressRedeems(blockheight int32) ([]*swapper.InProgressRedeem, error) {
-	ignoreBefore := blockheight - (288 * 100)
-	rows, err := pgxPool.Query(context.Background(),
-		`SELECT payment_hash
-		 ,      payment_preimage
-		 ,      lock_height
-		 ,      confirmation_height
-		 ,      utxos
-		 ,      txid
-		 FROM swap_payments
-		 WHERE redeem_confirmed = false
-		 	AND payment_preimage is not null
-		 	AND confirmation_height > $1
-		 ORDER BY confirmation_height
-	`, ignoreBefore)
-	if err != nil {
-		return nil, fmt.Errorf("failed to query swap_payments: %w", err)
-	}
-	defer rows.Close()
-
-	var result []*swapper.InProgressRedeem
-	for rows.Next() {
-		var payment_hash string
-		var payment_preimage *string
-		var lock_height int32
-		var confirmation_height int32
-		var utxos []string
-		var txid []string
-		err = rows.Scan(
-			&payment_hash,
-			&payment_preimage,
-			&lock_height,
-			&confirmation_height,
-			&utxos,
-			&txid,
-		)
-		if err != nil {
-			return nil, fmt.Errorf("rows.Scan() error: %w", err)
-		}
-
-		result = append(result, &swapper.InProgressRedeem{
-			PaymentHash:        payment_hash,
-			Preimage:           payment_preimage,
-			LockHeight:         lock_height,
-			ConfirmationHeight: confirmation_height,
-			Utxos:              utxos,
-			RedeemTxids:        txid,
-		})
-	}
-
-	return result, nil
-}
-
-func updateSubswapPreimage(paymentHash, paymentPreimage string) error {
-	commandTag, err := pgxPool.Exec(context.Background(),
-		`UPDATE swap_payments
-         SET
-          payment_preimage=$2
-         WHERE payment_hash=$1`, paymentHash, paymentPreimage)
-	if err != nil {
-		log.Printf("updateSubswapPreimage(%v, %v): %v",
-			paymentHash, paymentPreimage, err)
-		return fmt.Errorf("pgxPool.Exec(): %w", err)
-	}
-	log.Printf("updateSubswapPreimage(%v, %v)'; RowsAffected(): %v'",
-		paymentHash, paymentPreimage, commandTag.RowsAffected())
-	return nil
-}
-
-func updateSubswapTxid(paymentHash, txid string) error {
-	commandTag, err := pgxPool.Exec(context.Background(),
-		`UPDATE swap_payments
-         SET
-          txid=txid||$2
-         WHERE payment_hash=$1`, paymentHash, []string{txid})
-	if err != nil {
-		log.Printf("updateSubswapTxid(%v, %v): %v",
-			paymentHash, txid, err)
-		return fmt.Errorf("pgxPool.Exec(): %w", err)
-	}
-	log.Printf("updateSubswapTxid(%v, %v)'; RowsAffected(): %v'",
-		paymentHash, txid, commandTag.RowsAffected())
-	return nil
-}
-
-func setSubswapConfirmed(paymentHash string) error {
-	_, err := pgxPool.Exec(context.Background(),
-		`UPDATE swap_payments
-		 SET redeem_confirmed = true
-		 WHERE payment_hash = $1
-		`,
-		paymentHash,
-	)
-	return err
 }
 
 func insertTxNotification(in *breez.PushTxNotificationRequest) (*uuid.UUID, error) {
@@ -279,18 +160,6 @@ func getDeviceToken(nodeID []byte) (string, error) {
 		return "", err
 	}
 	return token, nil
-}
-
-func hasFilteredAddress(addrs []string) (bool, error) {
-	var count int
-	err := pgxPool.QueryRow(context.Background(),
-		`SELECT count(*)
-		  FROM filtered_addresses
-		  WHERE address = ANY ($1)`, addrs).Scan(&count)
-	if err != nil {
-		return false, err
-	}
-	return count > 0, nil
 }
 
 func lspList(apiKeys []string) ([]string, error) {
